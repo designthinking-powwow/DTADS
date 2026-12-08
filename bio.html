@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cha Cha 作者介紹卡</title>
 <!--
+  ★ 12/08 晚改：12/15 00:00（台北）前所有文章都導第一門課，12/15 起 dt／ai／general 才導第二門課（?date=2026-12-14／2026-12-16 預覽）。
+  ★ 12/08 第二批：舊文章（網址沒帶 topic）改查 topics.json（{slug: topic}，新文章上架後跑 文章預覽/update_topics.py 更新並上傳）；查到前先隱藏課程行，逾時 1.5 秒或失敗用第一門課；有 &topic= 照舊。退回：上傳第一批版（上傳GitHub_DTADS/bio.html）。
   ★ 12/08（查查同意）：第二門課導流。一行版依文章主題（網址 &topic=）二選一：dt／ai／general→第二門課，career／edu→第一門課；沒帶 topic 的舊文章維持第一門課。
     DYL（&nocourse=1）只有 Podcast，不變。第二門課連結＝PressPlay 短網址（官網部落格）。12/15 00:00（台北）起自動從「12/15 在 PressPlay 開課，先追蹤」換成「已在 PressPlay 開課，看課程」，不寫早鳥截止日、不寫名額數量。
     退回：上傳 線上原版備份/DTADS/bio.html。測試：&topic=dt、&topic=career、&nocourse=1、&lines=3、&date=2026-12-16。
@@ -84,6 +86,8 @@
   var box = document.getElementById("courses");
   // v7：開賣後一行版
   var ONE = q.get("lines") !== "3" && now >= new Date(COURSES[0].launch);
+  var TP = q.get("topic") || "", ready = false;
+  function main() {
   if (ONE) {
     var first = document.querySelector("p.fit");
     var A = function (h, t) { return '<a href="' + h + '">' + t + '</a>'; }, D = '<span class="dot">・</span>';
@@ -98,7 +102,7 @@
            '<b>Podcast</b>《別急著找答案》：' + pods[2], '<b>Podcast</b>' + pods[3]];
     } else {
       // 12/08：依文章主題二選一（dt／ai／general→第二門課；career／edu 或沒帶 topic→第一門課）
-      var tp = q.get("topic") || "", CI = (tp === "dt" || tp === "ai" || tp === "general") ? 1 : 0, CC = COURSES[CI];
+      var tp = TP, CI = (now >= new Date(COURSES[1].launch) && (tp === "dt" || tp === "ai" || tp === "general")) ? 1 : 0, CC = COURSES[CI];   // 12/08 晚：12/15 00:00（台北）前一律第一門課（現在買得到）；12/15 起 dt／ai／general 才切第二門課
       var cLive = now >= new Date(CC.launch);
       var cu = new URL(CC.url); cu.searchParams.set("utm_content", "bio-card" + (post ? "-" + post : ""));
       var C = cu.toString();
@@ -140,6 +144,7 @@
     p2.innerHTML = '<b>' + FILLER.label + '</b><span class="v">' + FILLER.long + a2 + '</span><span class="v">' + FILLER.short + a2 + '</span><span class="v">設計思考工作坊，' + a2 + '</span>';
     box.appendChild(p2);
   }
+  }  // end main
   // 每一項只佔一行：先用完整名稱，有任何一行折行就換短名稱，還折行就縮小字
   function fit() {
     // 每行挑放得下的最長版本；手機可試小一級字級，選「字最多」的（一樣多就用大字）
@@ -168,14 +173,30 @@
   }
   // v7：把實際高度告訴官網（GTM 內嵌區塊自動高度），一行版才送，舊的三行版維持原本的 iframe 高度
   function postH() {
-    if (!ONE || window.parent === window) return;
+    if (!ready || !ONE || window.parent === window) return;
     try { window.parent.postMessage({ dtadsHeight: Math.ceil(document.querySelector("p.fit").getBoundingClientRect().bottom + 4), dtadsKind: "bio" }, "*"); } catch (e) {}
   }
   function fitAll() { fit(); postH(); }
-  fitAll(); window.addEventListener("resize", fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
-  // 連結在新分頁開（在 iframe 裡點才不會卡在小框）
-  document.querySelectorAll("a").forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
+  window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ready) fitAll(); });
+  function go(tp) {
+    if (ready) return;
+    TP = tp || ""; main(); ready = true; fitAll();
+    first0.style.visibility = "";
+    // 連結在新分頁開（在 iframe 裡點才不會卡在小框）
+    document.querySelectorAll("a").forEach(function (a) { a.target = "_blank"; a.rel = "noopener"; });
+  }
+  // 12/08 第二批：舊文章網址沒帶 topic → 查同目錄 topics.json（{slug: topic}）；查到前先不顯示課程行，逾時 1.5 秒或失敗用第一門課
+  var first0 = document.querySelector("p.fit");
+  if (ONE && !TP && post && q.get("nocourse") !== "1") {
+    first0.style.visibility = "hidden";
+    var timer = setTimeout(function () { go(""); }, 1500);
+    try {
+      fetch("topics.json", { cache: "force-cache" }).then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (m) { clearTimeout(timer); go(m && typeof m[post] === "string" ? m[post] : ""); })
+        .catch(function () { clearTimeout(timer); go(""); });
+    } catch (e) { clearTimeout(timer); go(""); }
+  } else go(TP);
 })();
 </script>
 <!-- 課程點擊追蹤（2026/10/17；10/20 加 LINE）：點到 PressPlay 連結送 pressplay_click、點到 LINE（lin.ee）送 line_click，每次點擊只送一個事件到官網 GA4。

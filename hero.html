@@ -31,90 +31,80 @@
 @font-face{font-family:"Noto Sans TC";font-style:normal;font-weight:900;font-display:swap;src:url(https://designthinking-powwow.github.io/DTADS/fonts/NotoSansTC-rest.woff2) format("woff2");unicode-range:U+2190, U+2193, U+2500, U+4E14, U+4E26, U+4E32, U+4E39, U+4E45, U+4E58, U+4E7E, U+4E92, U+4E9E, U+4EAE, U+4ECD, U+4ED8, U+4EFB, U+4F11, U+4F30, U+4F34, U+4F38, U+4F3C, U+4F46, U+4F55, U+4F5B, U+4F9B, U+4FC2-4FC3, U+500D, U+5012, U+5021, U+5047, U+5085, U+50CF, U+512A, U+5141, U+514B, U+516B, U+518A, U+521D, U+5224, U+5238, U+523B, U+5247, U+529F, U+52A9-52AA, U+52C1, U+52DF, U+52E2, U+52F5, U+5341, U+5348, U+53C9-53CB, U+53E3, U+53E6, U+53EB, U+53F2, U+5438, U+544A, U+5462, U+547C, U+552E, U+555F, U+55CE, U+56E0, U+5747, U+5750, U+57F7, U+5806, U+5883, U+589E, U+58EB, U+5920, U+5922, U+5925, U+5931, U+593E, U+5982, U+59D3, U+5A92, U+5B63, U+5B69, U+5B88-5B89, U+5BA3, U+5BC4, U+5BCC, U+5BEC, U+5C01, U+5C07, U+5C0A-5C0B, U+5C1A, U+5C51, U+5C65, U+5C6C, U+5C94, U+5CF6, U+5DF2, U+5DF4, U+5E0C, U+5E33, U+5E45, U+5E55, U+5E97, U+5EE3, U+5EF6, U+5F15, U+5F48, U+5F4E, U+5F7C, U+5F88, U+5FAE, U+5FB7, U+5FD9, U+5FEB, U+5FF5, U+6046, U+6070, U+60C5, U+60D8, U+611F, U+614B, U+6162-6163, U+616E, U+622A, U+6241, U+624D, U+6258, U+625B, U+626D, U+6298, U+62B1, U+62DB, U+6301, U+6388, U+63A2, U+63A7, U+641C, U+642D, U+6436, U+6478, U+64AD, U+64EC, U+6524, U+6545, U+6548, U+6562-6563, U+6597, U+65B7, U+65BC, U+65C1, U+65E5, U+6613, U+6620, U+6691, U+6696, U+66DD, U+66F4, U+66F8, U+66FE, U+6708, U+671B, U+671F, U+672B, U+6790, U+67B6, U+6839, U+68B0, U+6905, U+6975, U+6982, U+69A8, U+6A02, U+6A6B, U+6AA2, U+6B0A, U+6B3E, U+6B4C, U+6B61-6B62, U+6B64, U+6B72, U+6B77, U+6C1B, U+6C23, U+6C34, U+6C60, U+6C70, U+6CDB, U+6CE1-6CE2, U+6D32, U+6D3D, U+6DAF, U+6DB5, U+6DE8, U+6E1B, U+6E6F, U+6E9D, U+6ED1, U+6EFE, U+6F02, U+6F0F, U+6F38, U+6F64, U+701A, U+704C, U+706B, U+7070, U+7121, U+7169, U+71B1, U+722D, U+7246, U+7279, U+7368, U+7378, U+7387, U+73ED, U+7403, U+74B0, U+7562, U+758A, U+75C7, U+7642, U+767B, U+7686, U+76E4, U+76F8, U+7763, U+77F3, U+78A9, U+793E, U+79D2, U+79FB, U+7A0D, U+7A31, U+7A69, U+7A84, U+7A97, U+7AEF, U+7B11, U+7B26, U+7B46, U+7B49, U+7BC7, U+7C3D, U+7C64, U+7C89, U+7C97, U+7CCA, U+7D00, U+7D05, U+7D1A, U+7D20, U+7D22, U+7D55, U+7D61, U+7D71-7D72, U+7DAD, U+7DB1, U+7DE3, U+7E5E, U+7E6A, U+7F3A, U+7FFB, U+8010, U+8072, U+80CC, U+8108, U+81C9, U+81F3-81F4, U+821E, U+822A, U+82B1, U+842C, U+8463, U+85A6, U+85CF, U+85DD, U+8655, U+865F, U+86CB, U+87A2, U+885B, U+88C1, U+896F, U+89AA, U+89F8, U+8A18, U+8A31, U+8A34, U+8A3B, U+8A62, U+8A8C, U+8AA4, U+8AEE, U+8C50, U+8C54, U+8C61, U+8CA1, U+8CE3, U+8D0A, U+8D8A, U+8DA3, U+8DA8, U+8DDD, U+8E10, U+8E29, U+8F15, U+8F29, U+8F38, U+8FAD, U+8FCE, U+8FD1, U+8FF7, U+900F-9010, U+9017, U+9054, U+9072, U+9080, U+9192, U+91D0, U+9328, U+9375, U+9396, U+93E1, U+9592, U+9644, U+9664, U+9678, U+968E, U+96B1, U+96BB, U+96DB, U+96E2-96E3, U+96F2, U+96F6, U+975C, U+975E, U+9769, U+97F3, U+97FF, U+9802, U+982D, U+984F, U+985B, U+986F, U+98A8, U+98DF, U+98F2, U+98FE, U+9A5F, U+9BAE, U+9EA5, U+9EB5, U+9ECF, U+9F13}
 </style>
 <style>
-  :root { --coral:#D91E45; --ink:#14213D; --paper: #EEF2FF; --muted:#475069; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: var(--paper); }
-  body { font-family: "Inter", "Noto Sans TC", "PingFang TC", sans-serif; color: var(--ink); overflow: hidden; }
-  a.hero { display: flex; align-items: center; gap: 48px; height: 100%; padding: 32px 56px; text-decoration: none; color: inherit; max-width: 1240px; margin: 0 auto; }
-  .txt { flex: 1 1 46%; min-width: 0; }
-  .pic { flex: 1 1 54%; min-width: 0; }
-  .pic img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 40px rgba(20,33,61,.18); transition: transform .3s ease; }
-  a.hero:hover .pic img { transform: translateY(-4px); }
-  .kicker { display: inline-flex; align-items: center; gap: 10px; font: 800 13px/1 "Inter", sans-serif; letter-spacing: .14em; color: #B8173A; }
-  .kicker b { background: var(--coral); color: #fff; letter-spacing: .04em; padding: 6px 10px; border-radius: 999px; font-family: "Noto Sans TC", sans-serif; font-weight: 700; }
-  h1 { font: 900 44px/1.15 "Noto Sans TC", sans-serif; margin: 18px 0 10px; letter-spacing: .01em; }
-  .sub { font: 500 19px/1.55 "Noto Sans TC", sans-serif; color: #414B66; }
-  .meta { font: 500 15px/1.6 "Noto Sans TC", sans-serif; color: #5A6380; margin-top: 14px; }
-  .row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; margin-top: 26px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--coral); color: #fff; font: 700 17px/1 "Noto Sans TC", sans-serif; padding: 16px 26px; border-radius: 999px; transition: background .2s; }
-  a.hero:hover .btn { background: #B8173A; }
-  .price { font: 700 16px/1.4 "Noto Sans TC", sans-serif; }
-  .price em { font-style: normal; color: var(--coral); font-family: "Inter", sans-serif; font-weight: 800; font-size: 22px; }
-
-  .kicker, .kicker b, .btn, .price { white-space: nowrap; }
-  @media (max-width: 900px) {
-    a.hero { gap: 24px; padding: 20px 24px; }
-    .txt { flex-basis: 50%; }
-    .pic { flex-basis: 50%; }
-    .kicker { font-size: 11px; gap: 8px; }
-    h1 { font-size: 30px; margin: 14px 0 6px; }
-    .sub { font-size: 15px; }
-    .meta { font-size: 13px; }
-    .row { margin-top: 18px; }
-    .btn { font-size: 15px; padding: 13px 20px; }
+  :root { --coral:#D91E45; --ink:#14213D; --paper:#EEF2FF; --muted:#475069; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; background:var(--paper); }
+  body { font-family:"Inter","Noto Sans TC","PingFang TC",sans-serif; color:var(--ink); overflow:hidden; }
+  .wrap { display:flex; align-items:stretch; gap:24px; height:100%; max-width:1320px; margin:0 auto; padding:32px 40px; }
+  a.card { flex:1 1 0; min-width:0; display:flex; align-items:center; align-self:stretch; gap:22px; background:#fff; border-radius:18px; padding:22px; text-decoration:none; color:inherit; box-shadow:0 12px 30px rgba(20,33,61,.10); transition:transform .25s ease; }
+  a.card:hover { transform:translateY(-3px); }
+  a.card:hover .btn { background:#B8173A; }
+  .pic { flex:0 0 38%; min-width:0; }
+  .pic img { display:block; width:100%; height:auto; border-radius:10px; }
+  .txt { flex:1 1 auto; min-width:0; }
+  .kicker { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font:800 12px/1 "Inter",sans-serif; letter-spacing:.14em; color:#B8173A; }
+  .kicker b { background:var(--coral); color:#fff; letter-spacing:.04em; padding:5px 9px; border-radius:999px; font-family:"Noto Sans TC",sans-serif; font-weight:700; white-space:nowrap; }
+  h2 { font:900 22px/1.35 "Noto Sans TC",sans-serif; margin:12px 0 8px; }
+  .sub { font:500 15px/1.6 "Noto Sans TC",sans-serif; color:#414B66; }
+  .meta { font:500 13.5px/1.6 "Noto Sans TC",sans-serif; color:#5A6380; margin-top:8px; }
+  .row { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-top:16px; }
+  .btn { display:inline-flex; background:var(--coral); color:#fff; font:700 15px/1 "Noto Sans TC",sans-serif; padding:13px 20px; border-radius:999px; transition:background .2s; white-space:nowrap; }
+  .price { font:700 14px/1.4 "Noto Sans TC",sans-serif; }
+  .price em { font-style:normal; color:var(--coral); font-family:"Inter",sans-serif; font-weight:800; font-size:19px; }
+  @media (max-width: 1000px) {
+    .wrap { flex-direction:column; align-items:stretch; justify-content:center; height:auto; min-height:100%; padding:20px 24px; }
+    a.card { flex:none; }
+    .pic { flex-basis:32%; }
   }
-  /* 手機：封面在上，字在下（iframe 高度固定 480） */
   @media (max-width: 600px) {
-    a.hero { flex-direction: column; align-items: stretch; justify-content: center; gap: 16px; padding: 16px; }
-    .pic { flex: none; order: -1; }
-    .pic img { border-radius: 10px; box-shadow: 0 10px 24px rgba(20,33,61,.14); }
-    .txt { flex: none; }
-    .kicker { font-size: 11px; }
-    .kicker b { padding: 5px 8px; }
-    h1 { font-size: 23px; margin: 10px 0 4px; }
-    .sub { font-size: 14px; }
-    .meta { font-size: 13px; margin-top: 6px; }
-    .row { margin-top: 12px; gap: 10px 14px; }
-    .btn { font-size: 15px; padding: 12px 20px; }
-    .price { font-size: 14px; }
-    .price em { font-size: 18px; }
+    .wrap { padding:14px 16px; gap:14px; }
+    a.card { flex-direction:column; align-items:stretch; gap:12px; padding:14px; }
+    .pic { flex:none; }
+    h2 { font-size:19px; margin:10px 0 6px; }
+    .sub { font-size:14px; }
+    .meta { font-size:13px; }
+    .row { margin-top:12px; }
   }
-</style>
-<style id="palette-c">/* 11/21 配色 C：頁首底部四色條 */ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#1F4BFF 0 25%,#007F52 25% 50%,#7B2FF7 50% 75%,#FF3B5C 75%);}</style>
-<style id="hero-ill">/* 11/21 頁首插畫：電腦版 插畫｜文字｜課程封面；手機版 封面→文字→插畫 */
-  .ill { flex:0 0 auto; width:clamp(130px, 15vw, 210px); }
-  .ill img { display:block; width:100%; height:auto; }
-  a.hero { max-width:1320px; }
-  @media (max-width: 900px) { .ill { width:120px; } }
-  @media (max-width: 600px) {
-    .ill { order:2; width:auto; display:flex; justify-content:center; }
-    .ill img { width:auto; max-width:100%; max-height:150px; }
-  }
+  body::after { content:""; position:fixed; left:0; right:0; bottom:0; height:6px; background:linear-gradient(90deg,#1F4BFF 0 25%,#007F52 25% 50%,#7B2FF7 50% 75%,#FF3B5C 75%); }
 </style>
 </head>
 <body>
-<!-- 11/21 頁首插畫：img/hero_online-courses.webp（#EEF2FF 實色底，和頁首同色，不加框線陰影）。換圖只要覆蓋同名 webp（工具/壓頁首插畫.sh）。退回：上傳 頁首插畫包 線上原版備份/DTADS/hero.html。 -->
-<a class="hero" id="hero" target="_blank" rel="noopener">
-  <div class="ill"><img src="img/hero_online-courses.webp" width="640" height="756" alt="一個人坐在窗邊的桌前寫學習單，窗外有一條往前延伸的路" loading="eager" decoding="async"></div>
-  <div class="txt">
-    <div class="kicker">ONLINE COURSE <b id="status"></b></div>
-    <h1>別急著找答案！</h1>
-    <p class="sub">善用設計思考，打造你自己的人生藍圖</p>
-    <p class="meta">8 堂錄影課＋8 份學習單・在 PressPlay 上課</p>
-    <div class="row">
-      <span class="btn" id="btn"></span>
-      <span class="price" id="price"></span>
+<!--
+  12/08 第二門課（前版）：兩門課並列，第二門在前。句子取自 Kolable頁面文案草稿_20261208.md 1-3／1-4。退回：上傳 線上原版備份/DTADS/hero.html。
+  12/15 00:00（台北）自動：第二門 kicker「12/15 開課」→「已開課」、按鈕「先到 PressPlay 追蹤」→「免費看 EP00、EP01」。預覽：?date=2026-12-16。不寫截止日、不寫名額。
+  Kolable 嵌入碼：<iframe src="https://designthinking-powwow.github.io/DTADS/hero.html" width="100%" height="480" style="border:0;" frameborder="0" scrolling="no"></iframe>
+-->
+<div class="wrap" id="wrap">
+  <a class="card" id="c2" target="_blank" rel="noopener">
+    <div class="pic"><img src="img/course2_cover.webp" alt="設計思考：每個人都能用的問題解決術 課程封面" width="800" height="450" loading="eager" decoding="async"></div>
+    <div class="txt">
+      <div class="kicker">ONLINE COURSE <b id="s2"></b></div>
+      <h2>《設計思考：每個人都能用的問題解決術》</h2>
+      <p class="sub">手上有一個問題想解決，工作上的、生活上的都可以。</p>
+      <p class="meta">9 集約 97 分鐘，附 Design Kit 學習單・在 PressPlay 上課</p>
+      <div class="row"><span class="btn" id="b2"></span><span class="price">早鳥價 <em>NT$1,880</em></span></div>
     </div>
-  </div>
-  <div class="pic"><img src="img/course1_cover.webp" alt="別急著找答案！善用設計思考，打造你自己的人生藍圖 課程封面" width="1200" height="675"></div>
-</a>
+  </a>
+  <a class="card" id="c1" target="_blank" rel="noopener">
+    <div class="pic"><img src="img/course1_cover.webp" alt="別急著找答案！善用設計思考，打造你自己的人生藍圖 課程封面" width="1200" height="675" loading="eager" decoding="async"></div>
+    <div class="txt">
+      <div class="kicker">ONLINE COURSE <b id="s1"></b></div>
+      <h2>《別急著找答案！善用設計思考，打造你自己的人生藍圖》</h2>
+      <p class="sub">想轉職、想把人生方向想清楚。</p>
+      <p class="meta">8 堂錄影課＋8 份學習單・在 PressPlay 上課</p>
+      <div class="row"><span class="btn" id="b1"></span><span class="price" id="p1"></span></div>
+    </div>
+  </a>
+</div>
 <script>
 (function () {
   // ===== 需要時才改的設定 =====
-  var COURSE_URL = "https://www.pressplay.cc/link/s/DE956453";   // 第一門課_官網部落格 短網址
-  var EP00_URL = "https://youtu.be/UnSkHuQmk7o";                    // 11/01 前（10/27 起）：按鈕連到 EP00 免費課程介紹（取代 LINE）
-  var LAUNCH = "2026-11-01";                                       // 台北日期，這天中午 12:00 起顯示「現正上線」
-  var EARLY_END = Date.parse("2026-11-25T00:00:00+08:00");   // 早鳥到 11/24（二）23:59，之後自動顯示 3 人團價
+  var C1_URL = "https://www.pressplay.cc/link/s/DE956453";   // 第一門課 短網址
+  var C2_URL = "https://www.pressplay.cc/link/s/E118A625";   // 第二門課 短網址
+  var EP00_URL = "https://youtu.be/UnSkHuQmk7o";            // 第一門課開賣前的 EP00（已過期，保留不動）
+  var LAUNCH1 = "2026-11-01";
+  var LAUNCH2 = "2026-12-15T00:00:00+08:00";                 // 第二門課開課，台北 00:00 自動切換
+  var EARLY_END = Date.parse("2026-11-25T00:00:00+08:00");   // 第一門課早鳥到 11/24，之後自動顯示 3 人團價
   var COURSE_PLAN = Date.now() < EARLY_END ? "early" : "regular";
   var PLANS = {
     early:   '早鳥 <em>NT$990</em>・到 11/24（二）23:59',
@@ -124,12 +114,19 @@
   var q = new URLSearchParams(location.search);
   if (q.get("plan") && PLANS[q.get("plan")]) COURSE_PLAN = q.get("plan");
   var today = q.get("date") || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);  // 台北日期
-  var live = q.get("date") ? today >= LAUNCH : Date.now() >= Date.parse(LAUNCH + "T12:00:00+08:00");   // 10/27：PressPlay 改 11/01 中午 12:00 開賣
+  var live1 = q.get("date") ? today >= LAUNCH1 : Date.now() >= Date.parse(LAUNCH1 + "T12:00:00+08:00");
+  var now = q.get("date") ? new Date(q.get("date") + "T12:00:00+08:00") : new Date();
+  var live2 = now >= new Date(LAUNCH2);
 
-  document.getElementById("status").textContent = live ? "現正上線" : (today === LAUNCH ? "今天中午 12:00 開賣" : "11/01（日）中午開賣");
-  document.getElementById("btn").textContent = live ? "看課程 →" : "免費看 5 分鐘課程介紹 →";
-  document.getElementById("price").innerHTML = PLANS[COURSE_PLAN];
-  document.getElementById("hero").href = live ? COURSE_URL + (COURSE_URL.indexOf("?") < 0 ? "?" : "&") + "utm_content=home-hero" : EP00_URL;
+  function link(u, c) { return u + (u.indexOf("?") < 0 ? "?" : "&") + "utm_content=" + c; }
+  document.getElementById("s2").textContent = live2 ? "已開課" : "12/15 開課";
+  document.getElementById("b2").textContent = live2 ? "免費看 EP00、EP01 →" : "先到 PressPlay 追蹤 →";
+  document.getElementById("c2").href = link(C2_URL, "online-courses-hero");
+
+  document.getElementById("s1").textContent = live1 ? "現正上線" : "11/01（日）中午開賣";
+  document.getElementById("b1").textContent = live1 ? "看課程 →" : "免費看 5 分鐘課程介紹 →";
+  document.getElementById("p1").innerHTML = PLANS[COURSE_PLAN];
+  document.getElementById("c1").href = live1 ? link(C1_URL, "home-hero") : EP00_URL;
 })();
 </script>
 <!-- 課程點擊追蹤（2026/10/17；10/20 加 LINE；10/27 加 EP00 送 ep00_click、小測驗送 quiz_click）：點到 PressPlay 連結送 pressplay_click、點到 LINE（lin.ee）送 line_click，每次點擊只送一個事件到官網 GA4。
@@ -158,17 +155,18 @@
   }, true);
 })();
 </script>
-<!-- 11/21 自動高度：手機版多了插畫，把實際高度傳給官網（GTM「內嵌區塊自動高度」）；電腦版維持原本 480。 -->
+<!-- 自動高度：電腦版維持 480；窄螢幕兩張卡直排，把實際高度傳給官網（GTM「內嵌區塊自動高度」），沒接收時照嵌入碼固定高度。 -->
 <script>
 (function () {
   if (window.parent === window) return;
   var last = 0, root = document.documentElement;
   function measure() {
     var h = 480;
-    if (window.innerWidth <= 600) {
-      root.style.height = "auto"; document.body.style.height = "auto"; var a = document.getElementById("hero"); a.style.height = "auto";
-      h = Math.max(480, Math.ceil(a.getBoundingClientRect().height + 16));
-      root.style.height = ""; document.body.style.height = ""; a.style.height = "";
+    if (window.innerWidth <= 1000) {
+      var w = document.getElementById("wrap");
+      root.style.height = "auto"; document.body.style.height = "auto"; w.style.height = "auto"; w.style.minHeight = "0";
+      h = Math.max(480, Math.ceil(w.getBoundingClientRect().height + 8));
+      root.style.height = ""; document.body.style.height = ""; w.style.height = ""; w.style.minHeight = "";
     }
     if (Math.abs(h - last) < 2) return;
     last = h;

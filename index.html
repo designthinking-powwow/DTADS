@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DT POW WOW 文章輪播廣告</title>
 <!--
+  ★ 12/08 晚改：12/15 00:00（台北）前 dt／ai／general 的課程卡仍是第一門課（照 12/08 前行為）；12/15 起才切第二門課（已開課文案）。
   ★ 12/08（查查同意）第二門課導流：新增中段卡 K-c2、文末卡 M-course2（短網址 E118A625）。dt／ai／general 的課程卡導第二門課（general 文末放 M-course2；dt／ai 在「對應產品＝線上課」時中段放 K-c2），career／edu 維持第一門課；nocourse／NO_COURSE_POSTS／企業內訓卡不變。12/15 00:00（台北）起自動改「已開課」。退回：上傳 線上原版備份/DTADS/index.html。
   ★ 11/27 動線修正：新增 &sector=hospital／gov／npo（醫院、公部門、基金會文章的中段卡 K-hosp/K-gov/K-npo 與文末卡 M-hosp/M-gov/M-npo；連 /contactus?who=… 與 /hospitals、/government、/ngo）。沒帶 sector 的文章不變。退回：上傳 ~/查查創意/07_開發部/上傳_20261127_動線修正/線上原版備份/DTADS/index.html。
   ★ 11/21 配色方案 C（全淺色頁首：淡藍 #EEF2FF、海軍藍字 #14213D、珊瑚 #D91E45、綠 #007F52）。退回：上傳 線上原版備份/DTADS/index.html。
@@ -364,7 +365,8 @@
   var PRESSPLAY2_URL = "https://www.pressplay.cc/link/s/E118A625";
   var C2_LAUNCH_AT = Date.parse("2026-12-15T00:00:00+08:00");
   function c2Live() { return nowMs() >= C2_LAUNCH_AT; }
-  var C2_TOPICS = ["dt", "ai", "general"];                        // 這三類文章的課程卡導第二門課；career／edu 維持第一門課
+  var C2_TOPICS = [];   // 12/08 晚：12/15 00:00（台北）前課程卡都導「現在買得到」的第一門課；12/15 起才導第二門
+  //                        // 這三類文章的課程卡導第二門課；career／edu 維持第一門課
   var POOL_AT = Date.parse("2026-11-01T00:00:00+08:00");        // 對照測試 10/31 23:59 結束，中段改內容卡
   function launched() { return nowMs() >= LAUNCH_AT; }
   var SUBSCRIBE_URL = "https://chachacreative101.substack.com/subscribe";
@@ -547,6 +549,7 @@
 
   // ===== 小工具 =====
   var params = new URLSearchParams(location.search);
+  C2_TOPICS = c2Live() ? ["dt", "ai", "general"] : [];   // 12/08 晚：12/15 00:00（台北）前課程卡一律導第一門課，12/15 起 dt／ai／general 才導第二門課
   // 11/20 依讀者類型指定卡片（查查看過〈自然搜尋著陸頁〉分析）：只在網址沒有寫 topic／main／card 時補上
   var POST_OVERRIDE = {
     "jensen-huang-nvidia-ai-future": { topic: "ai", main: "biz", card: "K-bizai3" },
