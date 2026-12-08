@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cha Cha 作者介紹卡</title>
 <!--
+  ★ 12/08（查查同意）：第二門課導流。一行版依文章主題（網址 &topic=）二選一：dt／ai／general→第二門課，career／edu→第一門課；沒帶 topic 的舊文章維持第一門課。
+    DYL（&nocourse=1）只有 Podcast，不變。第二門課連結＝PressPlay 短網址（官網部落格）。12/15 00:00（台北）起自動從「12/15 在 PressPlay 開課，先追蹤」換成「已在 PressPlay 開課，看課程」，不寫早鳥截止日、不寫名額數量。
+    退回：上傳 線上原版備份/DTADS/bio.html。測試：&topic=dt、&topic=career、&nocourse=1、&lines=3、&date=2026-12-16。
   ★ 11/21 走查修正：一行版課名改用全名《別急著找答案！善用設計思考，打造你自己的人生藍圖》（原本寫短名《別急著找答案！》）。退回：上傳 線上原版備份/DTADS/bio.html。
   ★ 11/21 配色方案 C（全淺色頁首：淡藍 #EEF2FF、海軍藍字 #14213D、珊瑚 #D91E45、綠 #007F52）。退回：上傳 線上原版備份/DTADS/bio.html。
   官網文章「關於文字策展人」下面的小卡：Podcast＋線上課程。所有文章共用這一個檔案，改這裡就全站一起改。
@@ -69,7 +72,7 @@
       pre: "https://youtu.be/UnSkHuQmk7o" },   // pre＝開課前連到 EP00 免費課程介紹（10/27 取代 LINE）；11/01 中午 12:00 開賣後自動回 PressPlay
     { name: "設計思考：每個人都能用的問題解決術", short: "設計思考問題解決術",
       show: "2026-11-17", launch: "2026-12-15T00:00:00+08:00", date: "12/15",
-      url: "" }
+      url: "https://www.pressplay.cc/link/s/E118A625" }   // 12/08 填上：第二門課_官網部落格 短網址（自帶 UTM）
   ];
   // 第三行還沒有第二門課時（11/17 前），放企業內訓這行，讓卡片剛好三行、下面不留空白
   var FILLER = { label: "企業內訓", long: "設計思考、創意思考工作坊，為團隊量身規劃，", short: "設計思考、創意思考工作坊，",
@@ -94,14 +97,18 @@
            '<b>Podcast</b>《別急著找答案》每週五更新：' + pods[0], '<b>Podcast</b>《別急著找答案》：' + pods[1],
            '<b>Podcast</b>《別急著找答案》：' + pods[2], '<b>Podcast</b>' + pods[3]];
     } else {
-      var cu = new URL(COURSES[0].url); cu.searchParams.set("utm_content", "bio-card" + (post ? "-" + post : ""));
+      // 12/08：依文章主題二選一（dt／ai／general→第二門課；career／edu 或沒帶 topic→第一門課）
+      var tp = q.get("topic") || "", CI = (tp === "dt" || tp === "ai" || tp === "general") ? 1 : 0, CC = COURSES[CI];
+      var cLive = now >= new Date(CC.launch);
+      var cu = new URL(CC.url); cu.searchParams.set("utm_content", "bio-card" + (post ? "-" + post : ""));
       var C = cu.toString();
       // 查查 10/29：課程放前面，Podcast 在後
       // 11/21 走查修正：課名一律寫全名（查查 11/20：不用短課名）；放不下全名的窄螢幕，最後一版只寫「看課程 →」不寫課名
-      var N = COURSES[0].name;
-      v = ['<b>線上課</b>《' + N + '》已在 PressPlay 開課，' + A(C, "看課程 →") + gap + '<b>Podcast</b>《別急著找答案》每週五更新：' + pods[0],
-           '<b>線上課</b>《' + N + '》已在 PressPlay 開課，' + A(C, "看課程 →") + gap + '<b>Podcast</b>' + pods[1],
-           '<b>線上課</b>《' + N + '》已開課，' + A(C, "看課程 →") + gap + '<b>Podcast</b>' + pods[2],
+      var N = CC.name;
+      var T1 = cLive ? "已在 PressPlay 開課，" : CC.date + " 在 PressPlay 開課，", T2 = cLive ? "已開課，" : CC.date + " 開課，", BT = cLive ? "看課程 →" : "先追蹤 →";
+      v = ['<b>線上課</b>《' + N + '》' + T1 + A(C, BT) + gap + '<b>Podcast</b>《別急著找答案》每週五更新：' + pods[0],
+           '<b>線上課</b>《' + N + '》' + T1 + A(C, BT) + gap + '<b>Podcast</b>' + pods[1],
+           '<b>線上課</b>《' + N + '》' + T2 + A(C, BT) + gap + '<b>Podcast</b>' + pods[2],
            '<b>線上課</b>' + A(C, "《" + N + "》看課程 →") + gap + '<b>Podcast</b>' + pods[3],
            '<b>線上課</b>' + A(C, "PressPlay 線上課程，看課程 →") + gap + '<b>Podcast</b>' + pods[3],
            '<b>線上課</b>' + A(C, "看課程 →") + gap + '<b>Podcast</b>' + pods[3]];
