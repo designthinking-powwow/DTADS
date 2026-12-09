@@ -557,10 +557,11 @@ footer a{font-weight:700;text-decoration:none}
   function promptCopy(s) { window.prompt('複製連結', s); }
 
   // ---------- 表單 ----------
-  var formType = 0, formLevel = '', formOpenedAt = 0, vatState = 'empty', vatName = '', manualCompany = false;
+  var formType = 0, formLevel = '', formSecond = 0, formOpenedAt = 0, vatState = 'empty', vatName = '', manualCompany = false;
   function openForm(type) {
     formType = T[type] ? Number(type) : 0;
     formLevel = (lastResult && lastResult.type === formType) ? lastResult.level : '';
+    formSecond = (lastResult && lastResult.type === formType) ? (lastResult.second || 0) : 0;   // 第六版：寄信內文帶第二高類型
     var st = $('fStatus');
     if (formType) st.innerHTML = '<span>健檢結果：' + typeLabel(formType) + '</span>';
     else st.innerHTML = '<span>還沒做健檢：寄四型完整版</span><a href="./" id="goCheck">先去做健檢</a>';
@@ -704,6 +705,7 @@ footer a{font-weight:700;text-decoration:none}
     data.append('consent', $('f-consent').checked ? '是' : '');
     data.append('type', String(formType));
     data.append('level', formLevel);
+    data.append('second', String(formSecond));
     data.append('page', location.origin + location.pathname);
     var lead = { gongshi_type: formType ? T[formType].name : '完整版', org_kind: gov ? '公部門學校' : '企業', month: $('f-month').value };
 
