@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共事贏健檢：10 題看出你的團隊卡在哪一型</title>
+<meta name="description" content="明年開工，要不要辦主管共識營？要的話，該對齊什麼？花 3 分鐘回答 10 題，看看團隊最常卡在哪裡。不用留資料，答完馬上看到結果。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="共事贏健檢：10 題看出你的團隊卡在哪一型">
+<meta property="og:description" content="花 3 分鐘回答 10 題，看看團隊最常卡在哪裡。不用留資料，答完馬上看到結果，結果也不會存在我們這邊。">
+<meta property="og:url" content="https://designthinking-powwow.github.io/DTADS/gongshi/">
+<meta property="og:image" content="https://designthinking-powwow.github.io/DTADS/gongshi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://designthinking-powwow.github.io/DTADS/gongshi/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<!--
+  共事贏健檢（2026/12/09 製作）
+  - 放在 GitHub designthinking-powwow/DTADS 的 gongshi/ 資料夾 → https://designthinking-powwow.github.io/DTADS/gongshi/
+  - 第 1 層：網頁當場看結果、不留資料。分享連結用網址 # 後面帶 10 題分數（不會傳到任何伺服器）。
+  - 第 2 層：同一頁的表單 → Apps Script（ENDPOINT）寄 HR 提案包 PDF。
+  - ?test=1：不送 GA4，事件只印在 console；沒有 ENDPOINT 時送出會模擬成功。
+  - 網址 #form 直接打開表單（沒做健檢＝寄四型完整版）；#form-1 ～ #form-4 帶入類型。
+-->
+<script>
+window.TEST = /[?&]test=1(&|$)/.test(location.search);
+window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); }
+if (!window.TEST) {
+  var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=G-Y0VX6H9PVX'; document.head.appendChild(g);
+  gtag('js', new Date()); gtag('config', 'G-Y0VX6H9PVX');
+}
+</script>
+<style>
+:root{
+  /* 官網 11/21 配色方案 C：鈷藍主色、海軍藍深色字、奶油白底，不用黑色、不用橘色 */
+  --primary:#1F4BFF; --primary-dark:#1638CC; --ink:#14213D; --muted:#475069; --bg:#FBF6EF; --field:#FBF8F4;
+  --line:#DDE2EE; --coral:#D91E45; --card:#FFFFFF; --soft:#EEF2FF;
+  --t1:#1F4BFF; --t2:#00875A; --t3:#7B2FF7; --t4:#D91E45;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--primary)}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:rgba(251,246,239,.92);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;max-width:1040px}
+.brand{font-weight:900;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.brand small{font:700 11px/1 Inter,sans-serif;letter-spacing:.16em;color:var(--muted);margin-left:8px}
+.top-link{font-size:14px;font-weight:700;text-decoration:none}
+main{padding:28px 0 56px}
+.kicker{font:800 12px/1 Inter,sans-serif;letter-spacing:.18em;color:var(--primary);text-transform:uppercase}
+h1{font-weight:900;font-size:clamp(28px,6.4vw,46px);line-height:1.25;margin:14px 0 18px;letter-spacing:.01em;text-wrap:balance}
+h2{font-weight:900;font-size:clamp(22px,4.6vw,30px);line-height:1.35;margin:0 0 12px;text-wrap:balance}
+h3{font-weight:700;font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:17px}
+.muted{color:var(--muted)}
+.small{font-size:14px;color:var(--muted);line-height:1.65}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:15px 26px;font:700 16px/1.35 "Noto Sans TC",Inter,sans-serif;cursor:pointer;text-decoration:none;text-align:center;transition:background .15s,transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-ghost{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+.btn-block{display:flex;width:100%}
+.btn[disabled]{opacity:.6;cursor:default;transform:none}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--primary);text-decoration:underline;cursor:pointer}
+.hidden{display:none!important}
+.scale{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale li{background:var(--soft);border-radius:12px;padding:10px 6px;text-align:center;font-size:14px;line-height:1.4}
+.scale b{display:block;font:800 20px/1.2 Inter,sans-serif;color:var(--primary)}
+
+/* 題目 */
+.qhead{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted);font-weight:700}
+.qhead b{font:800 15px Inter,sans-serif;color:var(--primary)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 22px}
+.bar i{display:block;height:100%;width:0;background:var(--primary);transition:width .3s ease}
+.qtext{font-weight:900;font-size:clamp(21px,4.6vw,26px);line-height:1.5;margin:0 0 8px;min-height:3em}
+.qnote{font-size:14px;color:var(--muted);margin:0 0 14px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font:500 17px/1.4 "Noto Sans TC",sans-serif;color:var(--ink);cursor:pointer;text-align:left;transition:border-color .12s,background .12s}
+.opt b{font:800 18px/1 Inter,sans-serif;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--primary);flex:none}
+.opt:hover{border-color:var(--primary)}
+.opt.on{border-color:var(--primary);background:var(--soft)}
+.opt.on b{background:var(--primary);color:#fff}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;min-height:24px}
+.fade{animation:fade .28s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.bar i{transition:none}}
+
+/* 結果 */
+.rtag{display:inline-block;font:800 12px/1 Inter,sans-serif;letter-spacing:.14em;color:#fff;border-radius:999px;padding:7px 12px;margin-bottom:12px}
+.rtitle{font-weight:900;font-size:clamp(24px,5.4vw,34px);line-height:1.4;margin:0 0 6px;text-wrap:balance}
+.rnote{font-weight:700;margin:6px 0 0}
+.oneline{font-size:19px;font-weight:700;line-height:1.6;border-left:5px solid var(--primary);padding-left:14px;margin:18px 0 6px}
+.second{display:flex;gap:12px;align-items:flex-start;background:var(--field);border:1px dashed var(--line);border-radius:16px;padding:14px 16px;margin-top:6px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;margin-top:8px}
+.cta-box{background:var(--ink);color:#fff;border-radius:20px;padding:24px 22px;margin:0 0 18px}
+.cta-box p{color:#E4E8F4}
+.cta-box .small{color:#B9C1D9}
+.cta-box .btn-primary{background:#fff;color:var(--ink)}
+.cta-box .btn-primary:hover{background:#E8EDFF}
+
+/* 分享卡 */
+.share{border-radius:22px;padding:28px 24px 20px;color:#fff;position:relative;overflow:hidden}
+.share .k{font:800 11px/1 Inter,sans-serif;letter-spacing:.2em;opacity:.85}
+.share .big{font-weight:900;font-size:clamp(23px,5.6vw,32px);line-height:1.4;margin:14px 0 10px;text-wrap:balance}
+.share .sm{font-size:16px;line-height:1.65;opacity:.95;margin:0 0 22px}
+.share .foot{border-top:1px solid rgba(255,255,255,.35);padding-top:12px;font-size:14px;font-weight:700;letter-spacing:.04em}
+.share::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.share-actions .btn{flex:1 1 220px;width:auto}
+.copied{font-size:14px;color:var(--t2);font-weight:700;text-align:center;min-height:1.4em;margin:4px 0 0}
+
+/* 表單 */
+.field{margin:0 0 20px}
+.field label.lab{display:block;font-weight:700;font-size:16px;margin-bottom:4px}
+.req{color:var(--coral);font-size:13px;font-weight:700;margin-left:6px}
+.opt-tag{color:var(--muted);font-size:13px;font-weight:500;margin-left:6px}
+.hint{font-size:14px;color:var(--muted);margin:0 0 8px;line-height:1.55}
+input[type=text],input[type=email],input[type=tel],select{width:100%;font:500 17px/1.4 "Noto Sans TC",Inter,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+input:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(31,75,255,.15)}
+.bad input,.bad select{border-color:var(--coral)}
+.err{color:var(--coral);font-size:14px;font-weight:700;margin:6px 0 0;line-height:1.5}
+.ok-msg{color:var(--t2);font-size:14px;font-weight:700;margin:6px 0 0;line-height:1.5}
+.info-msg{color:var(--muted);font-size:14px;margin:6px 0 0;line-height:1.5}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:16px;line-height:1.6}
+.check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--primary)}
+.status{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 16px;margin:0 0 22px;font-weight:700}
+.privacy{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7;color:var(--muted);margin:10px 0 12px}
+.privacy details summary{cursor:pointer;color:var(--primary);font-weight:700;margin-top:8px;list-style:none}
+.privacy details summary::-webkit-details-marker{display:none}
+.privacy .full p{margin:8px 0}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.submit-note{font-size:14px;color:var(--muted);margin:10px 0 0;text-align:center}
+.alert{border:1.5px solid var(--coral);border-radius:14px;padding:12px 16px;margin:12px 0 0;font-size:15px;line-height:1.6}
+
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer .slogan{font-weight:900;font-size:18px;color:var(--ink);margin:0 0 8px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+footer a{font-weight:700;text-decoration:none}
+
+@media (min-width:900px){
+  main{padding:56px 0 80px}
+  .card,.cta-box{padding:32px 34px}
+  .share{padding:34px 34px 24px}
+}
+@media (max-width:420px){
+  .scale{grid-template-columns:repeat(5,1fr);gap:6px}
+  .scale li{font-size:12px;padding:8px 2px}
+  .btn{padding:14px 20px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://www.designthinking.com.tw/" target="_top">查查創意<small>TEAM CHECK</small></a>
+  <a class="top-link" href="#form" data-go="form">索取 HR 提案包</a>
+</div></header>
+
+<main class="wrap" id="app">
+
+  <!-- 開場 -->
+  <section id="v-intro" class="view fade">
+    <div class="kicker">共識營，就是共事贏</div>
+    <h1>共事贏健檢：10 題看出你的團隊卡在哪一型</h1>
+    <p class="lead">明年開工，要不要辦主管共識營？要的話，該對齊什麼？</p>
+    <p>花 3 分鐘回答 10 題，看看團隊最常卡在哪裡。不用留資料，答完馬上看到結果，結果也不會存在我們這邊。可以把結果卡轉給老闆或主管。</p>
+    <div class="card" style="margin-top:22px">
+      <h3 style="margin-top:0">作答方式</h3>
+      <p>每一題描述一個在公司裡看得到的狀況。請想最近三個月，這件事多常發生，選 1 到 5 分：</p>
+      <ul class="scale">
+        <li><b>1</b>幾乎沒有</li><li><b>2</b>偶爾</li><li><b>3</b>有時候</li><li><b>4</b>常常</li><li><b>5</b>幾乎每次</li>
+      </ul>
+      <p class="small" style="margin:0">不確定的題目，選 3 分就好。</p>
+    </div>
+    <button class="btn btn-primary btn-block" id="startBtn" type="button">開始作答（10 題）</button>
+  </section>
+
+  <!-- 題目 -->
+  <section id="v-quiz" class="view hidden">
+    <div class="qhead"><span>共事贏健檢</span><span><b id="qNo">1</b> / 10</span></div>
+    <div class="bar"><i id="qBar"></i></div>
+    <div id="qBody" class="fade">
+      <p class="qtext" id="qText"></p>
+      <p class="qnote hidden" id="qNote">最近很少新人的團隊，請想年資差最多的兩群同仁。</p>
+      <div class="opts" id="qOpts"></div>
+    </div>
+    <div class="qnav">
+      <button type="button" class="linkbtn" id="qBack">上一題</button>
+      <span class="small">不確定的題目，選 3 分就好。</span>
+    </div>
+  </section>
+
+  <!-- 結果（自己做完、或打開別人分享的連結） -->
+  <section id="v-result" class="view hidden">
+    <div class="card fade">
+      <span class="rtag" id="rTag">RESULT</span>
+      <h2 class="rtitle" id="rTitle"></h2>
+      <p class="rnote" id="rNote1" hidden></p>
+      <p class="rnote" id="rNote2" hidden></p>
+      <p class="oneline" id="rOne"></p>
+      <h3>說明</h3>
+      <p id="rDesc"></p>
+      <h3>為什麼內部開會很難解</h3>
+      <p id="rWhy"></p>
+      <div id="rSecondWrap" hidden>
+        <h3>第二高的類型</h3>
+        <div class="second"><span class="dot" id="rSecondDot"></span><div><b id="rSecondName"></b><br><span class="muted" id="rSecondOne"></span></div></div>
+      </div>
+    </div>
+
+    <div id="sharedTop" class="hidden" style="margin:0 0 18px">
+      <a class="btn btn-primary btn-block" href="./" id="tryBtn">我也來測一次</a>
+    </div>
+
+    <div class="cta-box">
+      <p>這類問題，通常要讓主管們離開日常會議，花半天或一天，在有人帶的狀況下把話講開，才看得到改變。主管共識營做的就是這件事。</p>
+      <p>HR 提案包裡有這一型最常卡住的 3 個地方，還有一頁可以直接拿給老闆看的提案稿。沒有 HR 部門也沒關係，老闆或主管自己拿來規劃一樣用得上。</p>
+      <a class="btn btn-primary btn-block" href="#form" id="packBtn"></a>
+      <p class="small" style="margin:10px 0 0;text-align:center">填 Email 等 5 個欄位，約 1 分鐘，提案包會直接寄到信箱。</p>
+    </div>
+
+    <div class="share" id="shareCard">
+      <div class="k">共事贏健檢</div>
+      <div class="big" id="sBig"></div>
+      <p class="sm" id="sSmall"></p>
+      <div class="foot">共識營，就是共事贏｜共事贏健檢</div>
+    </div>
+    <div class="share-actions">
+      <button class="btn btn-ghost btn-block" type="button" id="shareBtn">把結果傳給老闆</button>
+      <button class="btn btn-ghost btn-block hidden" type="button" id="copyBtn">複製連結</button>
+    </div>
+    <p class="copied" id="copied" aria-live="polite"></p>
+
+    <p style="text-align:center;margin-top:18px" id="againWrap"><a href="./" id="againBtn">換一個團隊再測一次</a></p>
+    <p style="text-align:center;margin-top:18px" class="hidden" id="tryWrap2"><a class="btn btn-ghost" href="./">我也來測一次</a></p>
+  </section>
+
+  <!-- 表單 -->
+  <section id="v-form" class="view hidden">
+    <div class="kicker">HR PROPOSAL KIT</div>
+    <h1 style="font-size:clamp(26px,5.6vw,38px)">索取 HR 提案包：共識營，就是共事贏</h1>
+    <p>填完這張表（約 1 分鐘），我們會把你團隊類型的完整報告、一頁老闆提案稿、會前要決定的 5 件事，寄到你的 Email。</p>
+
+    <div class="status" id="fStatus"></div>
+
+    <form id="leadForm" novalidate autocomplete="on">
+      <div class="hp" aria-hidden="true"><label>網站<input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="field" data-f="email">
+        <label class="lab" for="f-email">Email<span class="req">必填</span></label>
+        <p class="hint" id="h-email">公司或私人信箱都可以，提案包會寄到這裡（用 Gmail 也可以）</p>
+        <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" maxlength="200" aria-describedby="h-email">
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="field" data-f="name">
+        <label class="lab" for="f-name">姓名<span class="req">必填</span></label>
+        <p class="hint">請填寫你的姓名</p>
+        <input type="text" id="f-name" name="name" autocomplete="name" maxlength="60">
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="field" data-f="title">
+        <label class="lab" for="f-title">職稱<span class="req">必填</span></label>
+        <p class="hint">例如：人資經理、訓練發展專員、總經理特助、負責人</p>
+        <input type="text" id="f-title" name="jobTitle" autocomplete="organization-title" maxlength="60">
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="field" data-f="vat">
+        <label class="lab" for="f-vat">統一編號<span class="req" id="vatReq">統一編號或公司名稱擇一必填</span><span class="opt-tag hidden" id="vatOpt">選填</span></label>
+        <p class="hint">請輸入 8 位數字</p>
+        <input type="text" id="f-vat" name="vat" inputmode="numeric" maxlength="8" autocomplete="off" pattern="[0-9]*">
+        <p class="err" hidden></p>
+        <p class="ok-msg" id="vatOk" hidden></p>
+        <p class="info-msg" id="vatInfo" hidden></p>
+        <p class="small" style="margin:8px 0 0" id="noVatWrap"><button type="button" class="linkbtn" id="noVatBtn">手邊沒有統一編號？改填公司名稱</button></p>
+      </div>
+
+      <div class="field hidden" data-f="company" id="companyField">
+        <label class="lab" for="f-company">公司名稱<span class="req">必填</span></label>
+        <input type="text" id="f-company" name="company" autocomplete="organization" maxlength="120">
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="field" data-f="gov">
+        <label class="check"><input type="checkbox" id="f-gov" name="isGov">我是公部門或學校單位</label>
+      </div>
+
+      <div class="field hidden" data-f="govName" id="govField">
+        <label class="lab" for="f-govName">機關／學校名稱<span class="req">必填</span></label>
+        <p class="hint">例如：某某市政府人事處、某某國民中學</p>
+        <input type="text" id="f-govName" name="govName" autocomplete="organization" maxlength="120">
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="field" data-f="month">
+        <label class="lab" for="f-month">預計月份<span class="req">必填</span></label>
+        <p class="hint">預計什麼時候辦共識營？</p>
+        <select id="f-month" name="month">
+          <option value="">請選擇</option>
+          <option>2027 年 1 月</option><option>2027 年 2 月（開工後）</option><option>2027 年 3 月</option>
+          <option>2027 年 4 月</option><option>2027 年 5 月</option><option>2027 年 6 月</option>
+          <option>2027 下半年</option><option>還沒決定</option>
+        </select>
+        <p class="err" hidden></p>
+      </div>
+
+      <div class="field" data-f="size">
+        <label class="lab" for="f-size">預計人數<span class="opt-tag">選填</span></label>
+        <p class="hint">大約幾位主管參加？</p>
+        <select id="f-size" name="size">
+          <option value="">請選擇</option>
+          <option>10 人以下</option><option>11–20 人</option><option>21–40 人</option><option>41 人以上</option><option>還不確定</option>
+        </select>
+      </div>
+
+      <div class="field" data-f="notify">
+        <label class="check"><input type="checkbox" id="f-notify" name="notify">有新的企業內訓資訊時通知我（不是固定寄送，隨時可以回信取消）</label>
+      </div>
+
+      <div class="field" data-f="consent">
+        <div class="privacy">
+          查查創意有限公司會用你的姓名、職稱、單位和 Email 寄送提案包、回覆詢問。資料不提供給第三人。你可以隨時來信 dt@designthinking.com.tw 查詢、更正或要求刪除。
+          <details>
+            <summary>看完整告知</summary>
+            <div class="full">
+              <p>查查創意有限公司（以下稱「本公司」）依《個人資料保護法》第 8 條，向你說明以下事項：</p>
+              <p>一、蒐集者名稱：查查創意有限公司。聯絡信箱：dt@designthinking.com.tw。</p>
+              <p>二、蒐集目的：行銷（寄送你索取的 HR 提案包，以及與企業內訓相關的聯繫）、客戶管理與服務、統計與研究分析。</p>
+              <p>三、蒐集的個人資料類別：辨識個人的資料，包括姓名、職稱、服務單位名稱、Email。</p>
+              <p>四、利用期間：自你送出本表單起，至最後一次與你聯繫後 3 年為止；你要求停止利用或刪除時，提前結束。</p>
+              <p>五、利用地區：中華民國境內。本公司使用的雲端服務（電子郵件、表單與文件儲存）主機可能位於美國、歐盟等地區，你的資料會因此傳輸到這些地區儲存。</p>
+              <p>六、利用對象：本公司，以及受本公司委託處理資料的雲端服務廠商（僅用於儲存與寄信）。除法律規定或經你同意外，不提供給其他第三人。</p>
+              <p>七、利用方式：以 Email 或視訊會議等方式，寄送資料、回覆詢問與聯繫合作事宜。</p>
+              <p>八、你的權利與行使方式：你可以依《個人資料保護法》第 3 條，請求查詢或閱覽、製給複製本、補充或更正、停止蒐集處理或利用、刪除你的個人資料。請寄信到 dt@designthinking.com.tw，寫明你的姓名、填表用的 Email 和要辦理的事項，我們會在法定期間內處理。收到的每一封行銷信，也都可以直接回信要求停止寄送。</p>
+              <p>九、不提供的影響：你可以自由選擇是否提供個人資料。如果沒有提供必填欄位，我們將無法寄送 HR 提案包給你。</p>
+            </div>
+          </details>
+        </div>
+        <label class="check"><input type="checkbox" id="f-consent" name="consent">我已閱讀並同意以下個人資料蒐集告知事項。</label>
+        <p class="err" hidden></p>
+      </div>
+
+      <button class="btn btn-primary btn-block" type="submit" id="submitBtn">寄提案包給我</button>
+      <p class="submit-note">填 Email 等 5 個欄位，約 1 分鐘，提案包會直接寄到信箱。</p>
+      <div class="alert hidden" id="submitAlert" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- 感謝 -->
+  <section id="v-thanks" class="view hidden">
+    <div class="card fade">
+      <h2>謝謝你！</h2>
+      <p>HR 提案包已經寄到你填寫的 Email，請在幾分鐘內查收。沒看到的話，請到垃圾郵件或促銷郵件資料夾找找看。</p>
+      <p>提案包最後一頁有檔期提醒。如果你們預計在開工後的二、三月辦理，直接回信告訴我們預計月份就可以。</p>
+      <p style="margin:0">如果你有勾「有新的企業內訓資訊時通知我」，之後有新資訊才會寫信給你，不會固定寄。</p>
+    </div>
+    <p style="text-align:center"><a href="./">換一個團隊再測一次</a></p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p class="slogan">共識營，就是共事贏。</p>
+  <p style="margin:0">查查創意｜企業工作坊：設計思考・創意思考・未來思考</p>
+  <nav>
+    <a href="https://www.designthinking.com.tw/" target="_top">查查創意官網</a>
+    <a href="https://www.designthinking.com.tw/contactus" target="_top">聯絡我們</a>
+  </nav>
+</div></footer>
+
+<script>
+(function () {
+  'use strict';
+  // ★ 部署 Apps Script 後，把「網頁應用程式」網址（…/exec）貼在這裡
+  var ENDPOINT = 'PASTE_APPS_SCRIPT_EXEC_URL_HERE';
+  var HAS_ENDPOINT = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENDPOINT);
+  var SUBMIT_TIMEOUT_MS = 25000;
+
+  var Q = [
+    '開完會，大家對「今年最重要的事」各說各的。',
+    '主管們排優先順序時，各自堅持自己部門的重點，很難定案。',
+    '同一個目標，不同主管跟部屬講出來的版本不一樣。',
+    '跨部門合作，常常要等到出問題，才知道別的部門在做什麼。',
+    '同一個案子，兩個部門各做了一套，或互相等對方先動。',
+    '部門之間多半靠訊息、email 或簽呈往來，很少當面把事情談開。',
+    '會議結束時，說不清楚「下一步誰負責、哪天前完成」。',
+    '同一個題目開了第二次、第三次，討論的內容跟上次差不多。',
+    '資深同仁常說「以前都這樣做」，新進同仁聽不出背後的理由。',
+    '新人提出的想法，在會議上常常沒人接，就這樣過去了。'
+  ];
+  var LABELS = ['幾乎沒有', '偶爾', '有時候', '常常', '幾乎每次'];
+  var T = {
+    1: { name: '方向不同調', q: [0, 1, 2], color: 'var(--t1)',
+      one: '每位主管都很努力，只是往不同的方向用力。',
+      desc: '主管們對「今年最重要的是什麼」各有答案，每個答案都說得通。問題出在答案不只一個，部屬就會照自己主管的版本做事。到了年中檢討，大家才發現花了很多力氣，卻沒有往同一個地方推。',
+      why: '方向的討論一到內部會議，很容易變成誰的職位高、誰的部門大，誰就說了算。大家點頭，但回到座位還是照原本的想法做。' },
+    2: { name: '各部門各做各的', q: [3, 4, 5], color: 'var(--t2)',
+      one: '每個部門都把自己的事做好，但部門和部門之間沒人接。',
+      desc: '各部門的績效看起來都不差，麻煩出在部門交界的地方。一件事要兩個部門一起完成時，常常互相等，或各做一份。等到客戶抱怨或專案延誤，才回頭找問題卡在哪一段。',
+      why: '跨部門會議裡，每個人都代表自己的部門出席，自然會先保護自己的團隊。少了一個不屬於任何部門的人來帶，話很難說開。' },
+    3: { name: '會開很多沒結論', q: [6, 7], color: 'var(--t3)',
+      one: '會議時間很多，能拿出來執行的決定很少。',
+      desc: '大家都願意出席、也願意發言，就是散會時說不出誰要做什麼。同一個題目下個月再開一次，討論又回到原點。時間一長，主管開始覺得開會是浪費時間，該講的話也就不講了。',
+      why: '主持會議的人通常也是要做決定、要表態的人，很難同時顧內容又顧進度。習慣用的開會方式沒換，結果就會一樣。' },
+    4: { name: '新舊員工兩套語言', q: [8, 9], color: 'var(--t4)',
+      one: '資深同仁和新進同仁都想把事做好，只是對「做好」的定義不同。',
+      desc: '資深同仁靠經驗判斷，新進同仁想知道背後的理由。一方覺得對方不懂規矩，另一方覺得意見沒被聽到。這種落差不會在會議上吵起來，比較常見的是新人慢慢不說話，或是做滿一年就離開。',
+      why: '在平常的會議裡，職級和年資會影響誰先講、誰的話比較有份量。新人看在眼裡，往往選擇不開口，問題就一直浮不上來。' }
+  };
+
+  // ---------- 計分（第四版規則；平均用 ×6 的整數比較，避免小數誤差） ----------
+  function score(ans) {
+    var rows = [1, 2, 3, 4].map(function (id) {
+      var qs = T[id].q, sum = 0, max = 0;
+      qs.forEach(function (i) { sum += ans[i]; if (ans[i] > max) max = ans[i]; });
+      return { id: id, s6: sum * 6 / qs.length, avg: sum / qs.length, max: max };
+    });
+    var cmp = function (a, b) { return (b.s6 - a.s6) || (b.max - a.max) || (a.id - b.id); };
+    var allSame = rows.every(function (r) { return r.s6 === rows[0].s6; });
+    var sorted = rows.slice().sort(cmp);
+    var top = allSame ? rows[0] : sorted[0];                       // 規則 6：四型平均一樣 → 第 1 型
+    var rest = rows.filter(function (r) { return r.id !== top.id; }).sort(cmp);
+    var second = rest[0].s6 >= 15 ? rest[0] : null;                // 規則 7：第二高平均小於 2.5 不顯示
+    var level = top.s6 < 15 ? '輕微' : (top.s6 < 21 ? '中等' : '明顯');   // 2.5×6=15、3.5×6=21
+    return { type: top.id, level: level, second: second ? second.id : 0, allSame: allSame, rows: rows };
+  }
+  window.__gongshiScore = score;   // 給本機測試用
+
+  // ---------- 追蹤（匿名：只送型別、程度，不送任何個資） ----------
+  function track(name, params) {
+    params = params || {};
+    if (window.TEST) { console.log('[track]', name, JSON.stringify(params)); (window.__events = window.__events || []).push([name, params]); return; }
+    try { gtag('event', name, params); } catch (e) {}
+  }
+
+  // ---------- 畫面切換 ----------
+  var $ = function (id) { return document.getElementById(id); };
+  var views = ['intro', 'quiz', 'result', 'form', 'thanks'];
+  function show(v) {
+    views.forEach(function (x) { $('v-' + x).classList.toggle('hidden', x !== v); });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- 作答 ----------
+  var ans = [], cur = 0, started = false, lastResult = null;
+  function renderQ() {
+    $('qNo').textContent = cur + 1;
+    $('qBar').style.width = (cur / Q.length * 100) + '%';
+    var body = $('qBody'); body.classList.remove('fade'); void body.offsetWidth; body.classList.add('fade');
+    $('qText').textContent = Q[cur];
+    $('qNote').classList.toggle('hidden', cur < 8);
+    var box = $('qOpts'); box.innerHTML = '';
+    for (var v = 1; v <= 5; v++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt' + (ans[cur] === v ? ' on' : '');
+      b.innerHTML = '<b>' + v + '</b><span>' + LABELS[v - 1] + '</span>';
+      b.setAttribute('data-v', v);
+      b.addEventListener('click', onPick);
+      box.appendChild(b);
+    }
+    $('qBack').style.visibility = cur === 0 ? 'hidden' : 'visible';
+  }
+  var picking = false;
+  function onPick(e) {
+    if (picking) return;
+    var v = Number(e.currentTarget.getAttribute('data-v'));
+    ans[cur] = v;
+    [].forEach.call($('qOpts').children, function (b) { b.classList.toggle('on', Number(b.getAttribute('data-v')) === v); });
+    picking = true;
+    setTimeout(function () {
+      picking = false;
+      if (cur < Q.length - 1) { cur++; renderQ(); }
+      else finish();
+    }, 220);
+  }
+  $('qBack').addEventListener('click', function () { if (cur > 0) { cur--; renderQ(); } });
+  $('startBtn').addEventListener('click', function () {
+    ans = []; cur = 0; show('quiz'); renderQ();
+    if (!started) { started = true; track('gongshi_start', {}); }
+  });
+
+  function finish() {
+    $('qBar').style.width = '100%';
+    var r = score(ans);
+    lastResult = r;
+    history.replaceState(null, '', location.pathname + location.search + '#s=' + ans.join(''));
+    renderResult(r, false);
+    show('result');
+    track('gongshi_result', { gongshi_type: T[r.type].name, gongshi_type_no: r.type, gongshi_level: r.level });
+  }
+
+  // ---------- 結果 ----------
+  function typeLabel(id) { return '第 ' + id + ' 型｜' + T[id].name; }
+  function renderResult(r, shared) {
+    var t = T[r.type];
+    $('rTag').textContent = 'TYPE ' + r.type;
+    $('rTag').style.background = t.color;
+    $('rTitle').textContent = '你的團隊是「' + typeLabel(r.type) + '」（程度：' + r.level + '）';
+    $('rNote1').hidden = r.level !== '輕微';
+    $('rNote1').textContent = '整體算同調，最該留意的是這一型。';
+    $('rNote2').hidden = !r.allSame;
+    $('rNote2').textContent = '四型分數一樣，建議先從方向開始談。';
+    $('rOne').textContent = t.one; $('rOne').style.borderColor = t.color;
+    $('rDesc').textContent = t.desc;
+    $('rWhy').textContent = t.why;
+    if (r.second) {
+      $('rSecondWrap').hidden = false;
+      $('rSecondName').textContent = typeLabel(r.second);
+      $('rSecondOne').textContent = T[r.second].one;
+      $('rSecondDot').style.background = T[r.second].color;
+    } else $('rSecondWrap').hidden = true;
+    $('packBtn').textContent = '拿「' + t.name + '」的 HR 提案包（附老闆提案稿）';
+    $('packBtn').setAttribute('href', '#form-' + r.type);
+    $('sBig').textContent = '我們最該先處理的是「' + t.name + '」';
+    $('sSmall').textContent = t.one;
+    $('shareCard').style.background = t.color;
+    $('sharedTop').classList.toggle('hidden', !shared);
+    $('tryWrap2').classList.toggle('hidden', !shared);
+    $('againWrap').classList.toggle('hidden', shared);
+    $('copied').textContent = '';
+    var canShare = typeof navigator.share === 'function';
+    $('copyBtn').classList.toggle('hidden', canShare);
+  }
+
+  function shareUrl() {
+    return location.origin + location.pathname + '#s=' + ans.join('');
+  }
+  $('shareBtn').addEventListener('click', function () {
+    if (!lastResult) return;
+    var t = T[lastResult.type];
+    var url = shareUrl();
+    var text = '我們最該先處理的是「' + t.name + '」\n' + t.one + '\n共識營，就是共事贏｜共事贏健檢';
+    if (typeof navigator.share === 'function') {
+      navigator.share({ title: '共事贏健檢', text: text, url: url })
+        .then(function () { track('gongshi_share', { method: 'web_share', gongshi_type: t.name }); })
+        .catch(function () {});
+    } else copyLink(url, t);
+  });
+  $('copyBtn').addEventListener('click', function () { if (lastResult) copyLink(shareUrl(), T[lastResult.type]); });
+  function copyLink(url, t) {
+    var done = function () { $('copied').textContent = '已複製連結'; track('gongshi_share', { method: 'copy_link', gongshi_type: t.name }); };
+    $('copyBtn').classList.remove('hidden');
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url) ? done() : promptCopy(url); });
+    else fallbackCopy(url) ? done() : promptCopy(url);
+  }
+  function fallbackCopy(s) {
+    try { var ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok; } catch (e) { return false; }
+  }
+  function promptCopy(s) { window.prompt('複製連結', s); }
+
+  // ---------- 表單 ----------
+  var formType = 0, formLevel = '', formOpenedAt = 0, vatState = 'empty', vatName = '', manualCompany = false;
+  function openForm(type) {
+    formType = T[type] ? Number(type) : 0;
+    formLevel = (lastResult && lastResult.type === formType) ? lastResult.level : '';
+    var st = $('fStatus');
+    if (formType) st.innerHTML = '<span>健檢結果：' + typeLabel(formType) + '</span>';
+    else st.innerHTML = '<span>還沒做健檢：寄四型完整版</span><a href="./" id="goCheck">先去做健檢</a>';
+    $('submitAlert').classList.add('hidden');
+    show('form');
+    formOpenedAt = Date.now();
+    track('gongshi_form_open', { gongshi_type: formType ? T[formType].name : '完整版' });
+  }
+
+  function vatValid(id) {
+    // 財政部 2023 新版統一編號檢查碼：加權 1,2,1,2,1,2,4,1，各乘積的十位數＋個位數相加，總和能被 5 整除；
+    // 第 7 碼是 7 時，該位乘積 28 → 2+8=10 → 可以算 1 或 0，兩種有一種能被 5 整除就對。
+    if (!/^\d{8}$/.test(id)) return false;
+    var w = [1, 2, 1, 2, 1, 2, 4, 1], sum = 0;
+    for (var i = 0; i < 8; i++) { var p = Number(id[i]) * w[i]; sum += Math.floor(p / 10) + (p % 10); }
+    if (sum % 5 === 0) return true;
+    return id[6] === '7' && (sum + 1) % 5 === 0;
+  }
+  window.__vatValid = vatValid;
+
+  function fieldEl(f) { return document.querySelector('.field[data-f="' + f + '"]'); }
+  function setErr(f, msg) {
+    var el = fieldEl(f); if (!el) return;
+    var e = el.querySelector('.err');
+    el.classList.toggle('bad', !!msg);
+    if (e) { e.textContent = msg || ''; e.hidden = !msg; }
+  }
+  function isGov() { return $('f-gov').checked; }
+  function syncOrgFields() {
+    var gov = isGov();
+    $('govField').classList.toggle('hidden', !gov);
+    var showCompany = !gov && (manualCompany || vatState === 'notfound');
+    $('companyField').classList.toggle('hidden', !showCompany);
+    var vatOptional = gov || manualCompany;
+    $('vatReq').classList.toggle('hidden', vatOptional);
+    $('vatOpt').classList.toggle('hidden', !vatOptional);
+    $('noVatWrap').classList.toggle('hidden', gov || manualCompany);
+    if (!showCompany) setErr('company', '');
+    if (!gov) setErr('govName', '');
+  }
+  $('f-gov').addEventListener('change', function () { syncOrgFields(); setErr('vat', ''); });
+  $('noVatBtn').addEventListener('click', function () { manualCompany = true; syncOrgFields(); setErr('vat', ''); $('f-company').focus(); });
+
+  var lookupSeq = 0;
+  function onVatInput() {
+    var el = $('f-vat');
+    var v = el.value.replace(/\D/g, '').slice(0, 8);
+    if (v !== el.value) el.value = v;
+    $('vatOk').hidden = true; $('vatInfo').hidden = true; setErr('vat', '');
+    vatName = '';
+    if (!v) { vatState = 'empty'; syncOrgFields(); return; }
+    if (v.length < 8) { vatState = 'typing'; syncOrgFields(); return; }
+    if (!vatValid(v)) { vatState = 'bad'; setErr('vat', '這組統一編號好像不對，請再確認一次 8 位數字。'); syncOrgFields(); return; }
+    vatState = 'checking'; syncOrgFields();
+    var seq = ++lookupSeq;
+    lookupCompany(v).then(function (res) {
+      if (seq !== lookupSeq) return;
+      if (res.status === 'found') {
+        vatState = 'found'; vatName = res.name;
+        $('vatOk').textContent = '公司名稱：' + res.name + '（如果不對，請再確認統一編號）'; $('vatOk').hidden = false;
+      } else if (res.status === 'notfound') {
+        vatState = 'notfound';
+        setErr('vat', '查不到這組統一編號的公司，請確認號碼，或直接在下方填寫公司名稱。');
+      } else {
+        vatState = 'unknown';
+        $('vatInfo').textContent = '公司名稱會在送出後確認。'; $('vatInfo').hidden = false;
+      }
+      syncOrgFields();
+    });
+  }
+  $('f-vat').addEventListener('input', onVatInput);
+
+  // 查公司名稱：① 我們的 Apps Script（後端查經濟部商工登記公示資料）② 不通時改查 g0v 公司資料（有開 CORS）③ 都不通 → 送出後確認
+  function withTimeout(p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })]); }
+  function lookupCompany(id) {
+    if (window.__mockLookup) return Promise.resolve(window.__mockLookup(id));
+    var viaScript = HAS_ENDPOINT
+      ? withTimeout(fetch(ENDPOINT + '?vat=' + id, { redirect: 'follow' }).then(function (r) { return r.json(); }), 7000)
+          .then(function (j) { if (j && (j.status === 'found' || j.status === 'notfound')) return j; throw new Error('bad'); })
+      : Promise.reject(new Error('no endpoint'));
+    return viaScript.catch(function () {
+      return withTimeout(fetch('https://company.g0v.ronny.tw/api/show/' + id).then(function (r) { return r.json(); }), 6000)
+        .then(function (j) {
+          if (!j || !('data' in j)) return { status: 'unknown' };
+          var d = j.data || {}, mof = d['財政部'] || {};
+          var name = d['公司名稱'] || d['商業名稱'] || d['分公司名稱'] || mof['營業人名稱'];
+          if (Array.isArray(name)) name = name[0];
+          return name ? { status: 'found', name: String(name) } : { status: 'notfound' };
+        });
+    }).catch(function () { return { status: 'unknown' }; });
+  }
+
+  function validate(noScroll) {
+    var ok = true, first = null;
+    var need = function (f, cond, msg) { if (!cond) { setErr(f, msg); ok = false; if (!first) first = f; } else setErr(f, ''); };
+    var email = $('f-email').value.trim();
+    need('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email), email ? 'Email 格式好像不對，請再確認一次。' : '請填寫 Email。');
+    need('name', $('f-name').value.trim(), '請填寫姓名。');
+    need('title', $('f-title').value.trim(), '請填寫職稱。');
+    var vat = $('f-vat').value.trim(), gov = isGov();
+    var company = $('f-company').value.trim(), companyShown = !$('companyField').classList.contains('hidden');
+    if (vat && !vatValid(vat)) need('vat', false, vat.length < 8 ? '請輸入 8 位數字。' : '這組統一編號好像不對，請再確認一次 8 位數字。');
+    else if (gov) need('govName', $('f-govName').value.trim(), '請填寫機關／學校名稱。');
+    else if (vatState === 'notfound') need('company', company, '請填寫公司名稱。');      // 查不到：統編的提示保留，公司名稱必填
+    else if (!vat) {
+      if (companyShown) need('company', company, '請填寫公司名稱。');
+      else need('vat', false, '請填寫統一編號，或改填公司名稱。');
+    } else { setErr('vat', ''); setErr('company', ''); }
+    need('month', $('f-month').value, '請選擇預計月份。');
+    need('consent', $('f-consent').checked, '請勾選同意個人資料蒐集告知事項。');
+    if (first && !noScroll) { var el = fieldEl(first); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); var inp = el.querySelector('input,select'); if (inp) setTimeout(function () { inp.focus({ preventScroll: true }); }, 300); } }
+    return ok;
+  }
+  ['f-email', 'f-name', 'f-title', 'f-company', 'f-govName', 'f-month', 'f-consent'].forEach(function (id) {
+    $(id).addEventListener('change', function () { var f = $(id).closest('.field'); if (f && f.classList.contains('bad')) validate(true); });
+  });
+
+  var sending = false;
+  $('leadForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    $('submitAlert').classList.add('hidden');
+    if (!validate()) { track('gongshi_form_error', {}); return; }
+    sending = true;
+    var btn = $('submitBtn'); btn.disabled = true; btn.textContent = '寄送中…';
+    var gov = isGov();
+    var data = new URLSearchParams();
+    data.append('website_url_hp', e.currentTarget.elements.website_url_hp.value || '');
+    data.append('_t', String(Date.now() - formOpenedAt));
+    data.append('email', $('f-email').value.trim());
+    data.append('name', $('f-name').value.trim());
+    data.append('jobTitle', $('f-title').value.trim());
+    data.append('vat', $('f-vat').value.trim());
+    data.append('vatName', vatName);
+    data.append('company', gov ? '' : $('f-company').value.trim());
+    data.append('isGov', gov ? '是' : '');
+    data.append('govName', gov ? $('f-govName').value.trim() : '');
+    data.append('month', $('f-month').value);
+    data.append('size', $('f-size').value);
+    data.append('notify', $('f-notify').checked ? '是' : '否');
+    data.append('consent', $('f-consent').checked ? '是' : '');
+    data.append('type', String(formType));
+    data.append('level', formLevel);
+    data.append('page', location.origin + location.pathname);
+    var lead = { gongshi_type: formType ? T[formType].name : '完整版', org_kind: gov ? '公部門學校' : '企業', month: $('f-month').value };
+
+    if (window.TEST && !HAS_ENDPOINT) {   // 本機測試：不送出，模擬成功
+      window.__lastSubmit = Object.fromEntries ? Object.fromEntries(data) : String(data);
+      setTimeout(function () { track('gongshi_form_submit', lead); show('thanks'); }, 300);
+      return;
+    }
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, SUBMIT_TIMEOUT_MS);
+    var reset = function () { sending = false; btn.disabled = false; btn.textContent = '寄提案包給我'; };
+    var fail = function (msg) { var a = $('submitAlert'); a.textContent = msg; a.classList.remove('hidden'); };
+    if (!HAS_ENDPOINT) { clearTimeout(timer); reset(); fail('送出沒有成功，請再按一次；還是不行的話，請寫信到 dt@designthinking.com.tw，我們會把提案包寄給你。'); return; }
+    fetch(ENDPOINT, { method: 'POST', body: data, redirect: 'follow', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (j) {
+        clearTimeout(timer);
+        if (!j || j.ok !== true) throw new Error('rejected');
+        track('gongshi_form_submit', lead);
+        show('thanks');
+      })
+      .catch(function (err) {
+        clearTimeout(timer);
+        if (err && err.name === 'AbortError') {
+          track('gongshi_form_timeout', { gongshi_type: lead.gongshi_type });
+          fail('送出的時間比較久，資料可能已經收到了。請先查收信箱；10 分鐘後還沒收到，請寫信到 dt@designthinking.com.tw。');
+          btn.textContent = '已送出';   // 逾時不解鎖，避免重複寄
+          return;
+        }
+        track('gongshi_form_error', { error_type: 'submit' });
+        reset();
+        fail('送出沒有成功，請再按一次；還是不行的話，請寫信到 dt@designthinking.com.tw，我們會把提案包寄給你。');
+      });
+  });
+
+  // ---------- 網址路由 ----------
+  function route() {
+    var h = location.hash;
+    var m = h.match(/^#s=([1-5]{10})$/);
+    if (m) {
+      ans = m[1].split('').map(Number);
+      var r = score(ans); lastResult = r;
+      renderResult(r, !started);
+      show('result');
+      if (!started) track('gongshi_shared_view', { gongshi_type: T[r.type].name, gongshi_level: r.level });
+      return;
+    }
+    var f = h.match(/^#form(?:-([1-4]))?$/);
+    if (f) { openForm(f[1] ? Number(f[1]) : 0); return; }
+    show('intro');
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-go="form"]');
+    if (a) { e.preventDefault(); var t = lastResult ? lastResult.type : 0; history.pushState(null, '', t ? '#form-' + t : '#form'); openForm(t); }
+  });
+  $('packBtn').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (!lastResult) return;
+    history.pushState(null, '', '#form-' + lastResult.type);
+    openForm(lastResult.type);
+  });
+  window.addEventListener('hashchange', route);
+  syncOrgFields();
+  route();
+})();
+</script>
+</body>
+</html>
