@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>共事贏健檢：10 題看出你的團隊卡在哪一型</title>
-<meta name="description" content="明年開工，要不要辦主管共識營？要的話，該對齊什麼？花 3 分鐘回答 10 題，看看團隊最常卡在哪裡。不用留資料，答完馬上看到結果。">
+<meta name="description" content="2027 年開工後，要不要辦主管共識營？要的話，該對齊什麼？花 3 分鐘回答 10 題，看看團隊最常卡在哪裡。不用留資料，答完馬上看到結果。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="共事贏健檢：10 題看出你的團隊卡在哪一型">
 <meta property="og:description" content="花 3 分鐘回答 10 題，看看團隊最常卡在哪裡。不用留資料，答完馬上看到結果，結果也不會存在我們這邊。">
@@ -21,8 +21,8 @@
   共事贏健檢（2026/12/09 製作）
   - 放在 GitHub designthinking-powwow/DTADS 的 gongshi/ 資料夾 → https://designthinking-powwow.github.io/DTADS/gongshi/
   - 第 1 層：網頁當場看結果、不留資料。分享連結用網址 # 後面帶 10 題分數（不會傳到任何伺服器）。
-  - 第 2 層：同一頁的表單 → Apps Script（ENDPOINT）寄 HR 提案包 PDF。
-  - ?test=1：不送 GA4，事件只印在 console；沒有 ENDPOINT 時送出會模擬成功。
+  - 第 2 層：同一頁的表單 → Apps Script（ENDPOINT）寄共識營提案包 PDF。
+  - ?test=1：不送 GA4，事件只印在 console；送出一律模擬成功、不會真的送到 Apps Script。
   - 網址 #form 直接打開表單（沒做健檢＝寄四型完整版）；#form-1 ～ #form-4 帶入類型。
 -->
 <script>
@@ -159,7 +159,7 @@ footer a{font-weight:700;text-decoration:none}
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="https://www.designthinking.com.tw/" target="_top">查查創意<small>TEAM CHECK</small></a>
-  <a class="top-link" href="#form" data-go="form">索取 HR 提案包</a>
+  <a class="top-link" href="#form" data-go="form">索取共識營提案包</a>
 </div></header>
 
 <main class="wrap" id="app">
@@ -168,7 +168,7 @@ footer a{font-weight:700;text-decoration:none}
   <section id="v-intro" class="view fade">
     <div class="kicker">共識營，就是共事贏</div>
     <h1>共事贏健檢：10 題看出你的團隊卡在哪一型</h1>
-    <p class="lead">明年開工，要不要辦主管共識營？要的話，該對齊什麼？</p>
+    <p class="lead">2027 年開工後，要不要辦主管共識營？要的話，該對齊什麼？</p>
     <p>花 3 分鐘回答 10 題，看看團隊最常卡在哪裡。不用留資料，答完馬上看到結果，結果也不會存在我們這邊。可以把結果卡轉給老闆或主管。</p>
     <div class="card" style="margin-top:22px">
       <h3 style="margin-top:0">作答方式</h3>
@@ -220,7 +220,7 @@ footer a{font-weight:700;text-decoration:none}
 
     <div class="cta-box">
       <p>這類問題，通常要讓主管們離開日常會議，花半天或一天，在有人帶的狀況下把話講開，才看得到改變。主管共識營做的就是這件事。</p>
-      <p>HR 提案包裡有這一型最常卡住的 3 個地方，還有一頁可以直接拿給老闆看的提案稿。沒有 HR 部門也沒關係，老闆或主管自己拿來規劃一樣用得上。</p>
+      <p>提案包裡有這一型最常卡住的 3 個地方，還有一頁可以直接拿給老闆看的提案稿。不論你是人資、部門主管，還是老闆交代要找講師的祕書或特助，都可以直接用；老闆自己規劃也一樣用得上。</p>
       <a class="btn btn-primary btn-block" href="#form" id="packBtn"></a>
       <p class="small" style="margin:10px 0 0;text-align:center">填 Email 等 5 個欄位，約 1 分鐘，提案包會直接寄到信箱。</p>
     </div>
@@ -243,9 +243,9 @@ footer a{font-weight:700;text-decoration:none}
 
   <!-- 表單 -->
   <section id="v-form" class="view hidden">
-    <div class="kicker">HR PROPOSAL KIT</div>
-    <h1 style="font-size:clamp(26px,5.6vw,38px)">索取 HR 提案包：共識營，就是共事贏</h1>
-    <p>填完這張表（約 1 分鐘），我們會把你團隊類型的完整報告、一頁老闆提案稿、會前要決定的 5 件事，寄到你的 Email。</p>
+    <div class="kicker">共識營，就是共事贏</div>
+    <h1 style="font-size:clamp(26px,5.6vw,38px)">索取共識營提案包</h1>
+    <p>填完這張表（約 1 分鐘），我們會把你團隊類型的完整報告、一頁老闆提案稿、會前要決定的 5 件事，寄到你的 Email。人資、部門主管、祕書、特助或老闆本人都可以填。</p>
 
     <div class="status" id="fStatus"></div>
 
@@ -268,7 +268,7 @@ footer a{font-weight:700;text-decoration:none}
 
       <div class="field" data-f="title">
         <label class="lab" for="f-title">職稱<span class="req">必填</span></label>
-        <p class="hint">例如：人資經理、訓練發展專員、總經理特助、負責人</p>
+        <p class="hint">例如：人資經理、部門經理、董事長祕書、總經理特助、行政助理、負責人</p>
         <input type="text" id="f-title" name="jobTitle" autocomplete="organization-title" maxlength="60">
         <p class="err" hidden></p>
       </div>
@@ -333,14 +333,14 @@ footer a{font-weight:700;text-decoration:none}
             <div class="full">
               <p>查查創意有限公司（以下稱「本公司」）依《個人資料保護法》第 8 條，向你說明以下事項：</p>
               <p>一、蒐集者名稱：查查創意有限公司。聯絡信箱：dt@designthinking.com.tw。</p>
-              <p>二、蒐集目的：行銷（寄送你索取的 HR 提案包，以及與企業內訓相關的聯繫）、客戶管理與服務、統計與研究分析。</p>
+              <p>二、蒐集目的：行銷（寄送你索取的共識營提案包，以及與企業內訓相關的聯繫）、客戶管理與服務、統計與研究分析。</p>
               <p>三、蒐集的個人資料類別：辨識個人的資料，包括姓名、職稱、服務單位名稱、Email。</p>
               <p>四、利用期間：自你送出本表單起，至最後一次與你聯繫後 3 年為止；你要求停止利用或刪除時，提前結束。</p>
               <p>五、利用地區：中華民國境內。本公司使用的雲端服務（電子郵件、表單與文件儲存）主機可能位於美國、歐盟等地區，你的資料會因此傳輸到這些地區儲存。</p>
               <p>六、利用對象：本公司，以及受本公司委託處理資料的雲端服務廠商（僅用於儲存與寄信）。除法律規定或經你同意外，不提供給其他第三人。</p>
               <p>七、利用方式：以 Email 或視訊會議等方式，寄送資料、回覆詢問與聯繫合作事宜。</p>
               <p>八、你的權利與行使方式：你可以依《個人資料保護法》第 3 條，請求查詢或閱覽、製給複製本、補充或更正、停止蒐集處理或利用、刪除你的個人資料。請寄信到 dt@designthinking.com.tw，寫明你的姓名、填表用的 Email 和要辦理的事項，我們會在法定期間內處理。收到的每一封行銷信，也都可以直接回信要求停止寄送。</p>
-              <p>九、不提供的影響：你可以自由選擇是否提供個人資料。如果沒有提供必填欄位，我們將無法寄送 HR 提案包給你。</p>
+              <p>九、不提供的影響：你可以自由選擇是否提供個人資料。如果沒有提供必填欄位，我們將無法寄送共識營提案包給你。</p>
             </div>
           </details>
         </div>
@@ -358,7 +358,7 @@ footer a{font-weight:700;text-decoration:none}
   <section id="v-thanks" class="view hidden">
     <div class="card fade">
       <h2>謝謝你！</h2>
-      <p>HR 提案包已經寄到你填寫的 Email，請在幾分鐘內查收。沒看到的話，請到垃圾郵件或促銷郵件資料夾找找看。</p>
+      <p>共識營提案包已經寄到你填寫的 Email，請在幾分鐘內查收。沒看到的話，請到垃圾郵件或促銷郵件資料夾找找看。</p>
       <p>提案包最後一頁有檔期提醒。如果你們預計在開工後的二、三月辦理，直接回信告訴我們預計月份就可以。</p>
       <p style="margin:0">如果你有勾「有新的企業內訓資訊時通知我」，之後有新資訊才會寫信給你，不會固定寄。</p>
     </div>
@@ -384,7 +384,7 @@ footer a{font-weight:700;text-decoration:none}
   var SUBMIT_TIMEOUT_MS = 25000;
 
   var Q = [
-    '開完會，大家對「今年最重要的事」各說各的。',
+    '開完會，大家對「年度最重要的事」各說各的。',
     '主管們排優先順序時，各自堅持自己部門的重點，很難定案。',
     '同一個目標，不同主管跟部屬講出來的版本不一樣。',
     '跨部門合作，常常要等到出問題，才知道別的部門在做什麼。',
@@ -399,7 +399,7 @@ footer a{font-weight:700;text-decoration:none}
   var T = {
     1: { name: '方向不同調', q: [0, 1, 2], color: 'var(--t1)',
       one: '每位主管都很努力，只是往不同的方向用力。',
-      desc: '主管們對「今年最重要的是什麼」各有答案，每個答案都說得通。問題出在答案不只一個，部屬就會照自己主管的版本做事。到了年中檢討，大家才發現花了很多力氣，卻沒有往同一個地方推。',
+      desc: '主管們對「年度最重要的是什麼」各有答案，每個答案都說得通。問題出在答案不只一個，部屬就會照自己主管的版本做事。到了年中檢討，大家才發現花了很多力氣，卻沒有往同一個地方推。',
       why: '方向的討論一到內部會議，很容易變成誰的職位高、誰的部門大，誰就說了算。大家點頭，但回到座位還是照原本的想法做。' },
     2: { name: '各部門各做各的', q: [3, 4, 5], color: 'var(--t2)',
       one: '每個部門都把自己的事做好，但部門和部門之間沒人接。',
@@ -516,7 +516,7 @@ footer a{font-weight:700;text-decoration:none}
       $('rSecondOne').textContent = T[r.second].one;
       $('rSecondDot').style.background = T[r.second].color;
     } else $('rSecondWrap').hidden = true;
-    $('packBtn').textContent = '拿「' + t.name + '」的 HR 提案包（附老闆提案稿）';
+    $('packBtn').textContent = '拿「' + t.name + '」的共識營提案包（附老闆提案稿）';
     $('packBtn').setAttribute('href', '#form-' + r.type);
     $('sBig').textContent = '我們最該先處理的是「' + t.name + '」';
     $('sSmall').textContent = t.one;
@@ -707,7 +707,7 @@ footer a{font-weight:700;text-decoration:none}
     data.append('page', location.origin + location.pathname);
     var lead = { gongshi_type: formType ? T[formType].name : '完整版', org_kind: gov ? '公部門學校' : '企業', month: $('f-month').value };
 
-    if (window.TEST && !HAS_ENDPOINT) {   // 本機測試：不送出，模擬成功
+    if (window.TEST) {   // ?test=1：一律不送出、模擬成功（12/09 第五版：填了 ENDPOINT 後測試也不會真的寄信）
       window.__lastSubmit = Object.fromEntries ? Object.fromEntries(data) : String(data);
       setTimeout(function () { track('gongshi_form_submit', lead); show('thanks'); }, 300);
       return;
