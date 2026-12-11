@@ -11,6 +11,9 @@
   分享出去的網址自動加 utm_source=share&utm_medium=<平台>&utm_campaign=post_share，GA4 看得到被轉傳進來的人。
   不幫讀者寫訊息：只帶標題＋連結，讓他自己說要轉給誰、為什麼。
   iframe 需加 allow="clipboard-write; web-share" 才能複製連結、叫出手機分享選單。
+  12/11（查查同意）：加「一行版」?compact=1（LINE、Facebook、LinkedIn、複製連結四個小按鈕一列），企業篇文末用；沒帶參數＝原本的大卡，還沒改的文章不受影響。
+  兩種版本按下都送 GA4 事件 share_click（platform、post；ad_id＝K-share 大卡／K-share-line 一行版），送法同 next.html 的 next_read_click
+  （GA4 property「官網輪播廣告」G-F759ZE2XD3；?ga=off 不送）。一行版會 postMessage 高度（dtadsKind:card），官網 GTM 自動調高。
 -->
 <style>
 :root{--ink:#1d1d1f;--sub:#5a5a63;--line:#e4e4ea;--bg:#ffffff;--soft:#f5f6fa;--blue:#1F4BFF}
@@ -29,6 +32,17 @@ p.lead{font-size:16px;color:var(--sub);margin-top:6px;line-height:1.6}
 @media(max-width:340px){.btn span{display:none}.btn{height:48px}}
 .btn.more{display:none}
 .toast{font-size:14px;color:var(--blue);margin-top:10px;min-height:20px;text-align:center}
+/* 12/11 一行版（?compact=1） */
+.line{display:none;align-items:center;gap:8px;max-width:720px;margin:0 auto;padding:6px 0;flex-wrap:wrap}
+.line .lab{font-size:15px;color:var(--sub);font-weight:500;margin-right:2px;white-space:nowrap}
+.line .sb{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit;white-space:nowrap}
+.line .sb:hover{border-color:var(--ink)}
+.line .sb svg{width:20px;height:20px;flex:none}
+.line .tip{font-size:13px;color:var(--blue);min-width:1px}
+@media(max-width:480px){.line{gap:6px;flex-wrap:nowrap}.line .lab{font-size:14px}.line .sb{flex:1 1 0;justify-content:center;padding:0 8px;font-size:13px}.line .sb.ic span{display:none}.line .sb#c_copy{flex:1.8 1 0}.line .tip{display:none}}
+@media(max-width:300px){.line .lab{display:none}}
+body.compact .card{display:none}
+body.compact .line{display:flex}
 </style>
 </head>
 <body>
@@ -53,9 +67,45 @@ p.lead{font-size:16px;color:var(--sub);margin-top:6px;line-height:1.6}
   </div>
   <div class="toast" id="toast" aria-live="polite"></div>
 </div>
+<div class="line" id="line1">
+  <span class="lab">轉給需要的人：</span>
+  <a class="sb ic" id="c_line" target="_blank" rel="noopener" aria-label="分享到 LINE"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#06C755"/><path fill="#fff" d="M12 5.5c-4.1 0-7.4 2.6-7.4 5.9 0 2.9 2.6 5.4 6.2 5.8.2.1.6.2.7.4.1.2 0 .6 0 .8l-.1.7c0 .2-.2.8.7.4.9-.4 4.9-2.9 6.7-4.9 1.2-1.3 1.8-2.6 1.8-4.1 0-3.4-3.3-6-7.4-6z"/></svg><span>LINE</span></a>
+  <a class="sb ic" id="c_fb" target="_blank" rel="noopener" aria-label="分享到 Facebook"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1877F2"/><path fill="#fff" d="M13.3 19v-6h2l.3-2.4h-2.3V9.1c0-.7.2-1.1 1.2-1.1h1.2V5.9c-.2 0-.9-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.8h-2V13h2v6h2.4z"/></svg><span>Facebook</span></a>
+  <a class="sb ic" id="c_li" target="_blank" rel="noopener" aria-label="分享到 LinkedIn"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0A66C2"/><path fill="#fff" d="M7.2 9.6h2.2V17H7.2zM8.3 6.2a1.3 1.3 0 110 2.6 1.3 1.3 0 010-2.6zM10.8 9.6h2.1v1c.3-.6 1-1.2 2.2-1.2 2.3 0 2.7 1.5 2.7 3.5V17h-2.2v-3.6c0-.9 0-2-1.2-2s-1.4.9-1.4 1.9V17h-2.2z"/></svg><span>LinkedIn</span></a>
+  <button class="sb" id="c_copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1d1f" stroke-width="1.8"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 15V6a1 1 0 011-1h9"/></svg><span>複製連結</span></button>
+  <span class="tip" id="c_tip" aria-live="polite"></span>
+</div>
 <script>
 (function(){
   var q=new URLSearchParams(location.search);
+  var COMPACT=q.get('compact')==='1';
+  if(COMPACT)document.body.className='compact';
+  /* 12/11 share_click：送法同 next.html（next_read_click） */
+  var ADS_GA4_ID="G-F759ZE2XD3";
+  var GA_ID=q.get("ga")==="off"?"":(q.get("ga")||ADS_GA4_ID);
+  var gaReady=false;
+  if(GA_ID){
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    gtag("js",new Date());
+    gtag("config",GA_ID,{send_page_view:false,cookie_flags:"SameSite=None;Secure",anonymize_ip:true});
+    var gs=document.createElement("script");gs.async=true;
+    gs.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(GA_ID);
+    document.head.appendChild(gs);gaReady=true;
+  }
+  var post=(q.get('post')||'').slice(0,120);
+  if(!post){try{var mm=new URL(q.get('u')||'').pathname.match(/^\/posts\/([^\/]+)/);if(mm)post=decodeURIComponent(mm[1]).slice(0,120);}catch(e){}}
+  function track(platform){
+    if(!gaReady)return;
+    gtag("event","share_click",{ad_id:COMPACT?"K-share-line":"K-share",category:"K",post:post,platform:platform,transport_type:"beacon"});
+  }
+  function postHeight(){
+    try{
+      if(!COMPACT||!window.parent||window.parent===window)return;
+      var w=document.getElementById('line1');var h=Math.ceil(w.getBoundingClientRect().height);
+      if(h>0)window.parent.postMessage({dtadsHeight:Math.max(h,40),dtadsKind:"card"},"*");
+    }catch(e){}
+  }
   var base=q.get('u')||document.referrer||'https://www.designthinking.com.tw/';
   var title=q.get('t')||'';
   function tag(m){try{var x=new URL(base);x.searchParams.set('utm_source','share');x.searchParams.set('utm_medium',m);x.searchParams.set('utm_campaign','post_share');return x.toString()}catch(e){return base}}
@@ -75,6 +125,28 @@ p.lead{font-size:16px;color:var(--sub);margin-top:6px;line-height:1.6}
   };
   var more=document.getElementById('more');
   if(navigator.share){more.style.display='flex';more.onclick=function(){navigator.share({title:title,url:tag('native')}).catch(function(){})}}
+  /* 大卡各按鈕的點擊記錄 */
+  [['line','line'],['fb','facebook'],['threads','threads'],['li','linkedin'],['mail','email'],['copy','copy'],['more','native']].forEach(function(x){
+    var el=document.getElementById(x[0]);if(el)el.addEventListener('click',function(){track(x[1]);});
+  });
+  /* 12/11 一行版 */
+  document.getElementById('c_line').href='https://social-plugins.line.me/lineit/share?url='+enc(tag('line'));
+  document.getElementById('c_fb').href='https://www.facebook.com/sharer/sharer.php?u='+enc(tag('facebook'));
+  document.getElementById('c_li').href='https://www.linkedin.com/sharing/share-offsite/?url='+enc(tag('linkedin'));
+  var tip=document.getElementById('c_tip');
+  document.getElementById('c_copy').onclick=function(){
+    var u=tag('copy');
+    if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){var b=document.querySelector('#c_copy span');b.textContent='已複製';setTimeout(function(){b.textContent='複製連結'},2500)},function(){prompt('複製這個連結',u)})}
+    else{prompt('複製這個連結',u)}
+  };
+  [['c_line','line'],['c_fb','facebook'],['c_li','linkedin'],['c_copy','copy']].forEach(function(x){
+    document.getElementById(x[0]).addEventListener('click',function(){track(x[1]);});
+  });
+  postHeight();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(postHeight);
+  window.addEventListener('load',postHeight);
+  var lastW=window.innerWidth;
+  window.addEventListener('resize',function(){if(Math.abs(window.innerWidth-lastW)>40){lastW=window.innerWidth;postHeight();}});
 })();
 </script>
 </body>
