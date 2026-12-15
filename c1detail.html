@@ -11,6 +11,7 @@
   - 11/20：早鳥只寫截止時間、不寫名額；11/25 00:00（台北）起早鳥那格自動變灰、標「已結束」
   - 不寫各集分鐘數（避免和實際長度不符的消費爭議）
   - 10/28：最下面加「常見問題」5 題；退費題等 REFUND_TEXT 填好才出現（預覽加 ?faq=draft）
+  - 12/15 改版（查查 12/15 同意）：「現正上線」→「熱賣中」；按鈕改主／次兩顆並排（購買課程＝主、免費看 5 分鐘課程介紹＝次）；3 人團價改深藍、權重低於第二門課早鳥價；手機內文字級 ≥15px。退回：_原檔/c1detail.html。
   - Kolable 嵌入碼：<iframe src="https://designthinking-powwow.github.io/DTADS/c1detail.html" width="100%" height="1180" style="border:0;" frameborder="0" scrolling="no"></iframe>
 -->
 <style id="dtfont">
@@ -58,11 +59,11 @@
   .note { font:500 14px/1.7 "Noto Sans TC",sans-serif; color:var(--muted); margin-top:12px; }
   .price { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px; }
   .pr { border-radius:16px; padding:20px 20px 22px; border:2px solid var(--line); }
-  .pr.hot { border-color:var(--coral); background:var(--soft); }
+  .pr.hot { border-color:var(--ink); background:#F5F7FC; }
   .pr.off { opacity:.45; }
   .pr small { font:700 13px "Noto Sans TC",sans-serif; color:var(--muted); }
   .pr b { display:block; font:800 32px/1.1 Inter,sans-serif; margin:8px 0 6px; }
-  .pr.hot b { color:var(--coral); }
+  .pr.hot b { color:var(--ink); }
   .pr span { font:400 13.5px/1.6 "Noto Sans TC",sans-serif; color:var(--muted); }
   .cta { margin-top:28px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
   .btn { display:inline-flex; background:var(--coral); color:#fff; text-decoration:none; font:700 17px/1 "Noto Sans TC",sans-serif; padding:16px 26px; border-radius:999px; }
@@ -83,9 +84,19 @@
   .fq p a { color:var(--ink); font-weight:700; text-underline-offset:3px; }
   .fq.todo { border-style:dashed; border-color:var(--coral); background:var(--soft); }
   .fq.todo p { color:var(--coral); font-weight:700; }
+  /* 12/15 改版：主／次按鈕並排 */
+  .pair { display:grid; grid-template-columns:repeat(2, minmax(0, 280px)); gap:12px; margin-top:24px; }
+  .pair .btn { justify-content:center; align-items:center; text-align:center; min-height:54px; padding:14px 18px; line-height:1.3; background:var(--ink); border:2px solid var(--ink); }
+  .pair .btn.ghost { background:#fff; color:var(--ink); }
+  .pair .btn.main:hover { background:#000; border-color:#000; }
+  .pair .btn.ghost:hover { background:#EEF2FF; }
+  .when { font:500 15px/1.6 "Noto Sans TC",sans-serif; color:var(--muted); margin-top:12px; }
   @media (max-width: 860px) {
     .wrap { padding:0 16px; }
-    h2 { font-size:20px; } .lead { font-size:14.5px; }
+    h2 { font-size:20px; } .lead { font-size:15.5px; }
+    .pair { grid-template-columns:1fr; gap:10px; }
+    .pair .btn { font-size:17px; }
+    .note { font-size:15px; } .who span { font-size:15px; } .ep span { font-size:15px; } .ep b { font-size:16.5px; } .pr span { font-size:15px; } .qt p { font-size:15.5px; }
     .who, .eps, .price { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 16px; margin-left:-16px; margin-right:-16px; padding:0 16px; gap:10px; scrollbar-width:none; }
     .who::-webkit-scrollbar, .eps::-webkit-scrollbar, .price::-webkit-scrollbar { display:none; }
     .quotes { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 16px; margin-left:-16px; margin-right:-16px; padding:0 16px; gap:10px; scrollbar-width:none; }
@@ -97,10 +108,10 @@
     .sec { margin-top:30px; }
     .pr b { font-size:26px; }
     .btn { font-size:15px; padding:14px 22px; }
-    .swipe-hint { display:block; font:500 12px "Noto Sans TC",sans-serif; color:#5F6886; margin-top:6px; }
+    .swipe-hint { display:block; font:500 13px "Noto Sans TC",sans-serif; color:#5F6886; margin-top:6px; }
     .faq { grid-template-columns:1fr; gap:10px; }
     .fq { padding:16px 16px 18px; }
-    .fq h3 { font-size:15.5px; } .fq p { font-size:14px; }
+    .fq h3 { font-size:16px; } .fq p { font-size:15px; }
   }
 </style>
 </head>
@@ -150,7 +161,8 @@
     <div class="k">價格</div>
     <div class="price" id="price"></div>
     <div class="swipe-hint">← 左右滑動看更多 →</div>
-    <div class="cta"><a class="btn" id="btn" target="_blank" rel="noopener"></a><span id="when"></span></div>
+    <div class="pair"><a class="btn main" id="btn" target="_blank" rel="noopener"></a><a class="btn ghost" id="btn2" target="_blank" rel="noopener">免費看 5 分鐘課程介紹</a></div>
+    <p class="when" id="when"></p>
     <p class="cta-sub" id="ctasub" hidden></p>
   </div>
   <!-- 10/28 UI/UX 第二批：線上課常見問題。退費那一題等查查提供 PressPlay 退費規則後才填，REFUND_TEXT 是空的時候，那一題不會出現在官網上。 -->
@@ -183,7 +195,10 @@
     '<div class="pr"><small>原價</small><b>NT$1,490</b><span>不限時間、不限次數觀看</span></div>';
   var btn = document.getElementById("btn");
   btn.href = live ? COURSE_URL + "?utm_content=online-courses" : EP00_URL;
-  btn.textContent = live ? "到 PressPlay 看課程 →" : "免費看 5 分鐘課程介紹 →";
+  btn.textContent = live ? "購買課程 →" : "免費看 5 分鐘課程介紹 →";
+  var btn2 = document.getElementById("btn2");
+  btn2.href = EP00_URL;   // 12/15：次按鈕＝EP00 課程介紹（YouTube，沿用既有連結）
+  if (!live) btn2.hidden = true;
   if (!live) {
     var sub = document.getElementById("ctasub");
     sub.innerHTML = '或先玩 2 分鐘測驗：<a target="_blank" rel="noopener" href="https://designthinking-powwow.github.io/playground/check/?utm_source=website&utm_medium=online-courses&utm_campaign=gift1">你是哪一種卡住的人？</a>　' +
@@ -195,7 +210,7 @@
   var refund = document.getElementById("faq-refund");
   if (REFUND_TEXT) { document.getElementById("refund-text").textContent = REFUND_TEXT; refund.hidden = false; }
   else if (q.get("faq") === "draft") { document.getElementById("refund-text").textContent = "〔待查查提供 PressPlay 退費規則〕"; refund.className = "fq todo"; refund.hidden = false; }   // 預覽：網址加 ?faq=draft 看得到空位
-  document.getElementById("when").textContent = live ? "現正上線・在 PressPlay 上課" : "2026/11/01（日）中午 12:00 在 PressPlay 上線" + (early ? "・早鳥到 11/24（二）23:59" : "");
+  document.getElementById("when").textContent = live ? "熱賣中・在 PressPlay 上課，實際價格以 PressPlay 課程頁為準" : "2026/11/01（日）中午 12:00 在 PressPlay 上線" + (early ? "・早鳥到 11/24（二）23:59" : "");
 })();
 </script>
 <!-- 課程點擊追蹤（2026/10/17；10/20 加 LINE；10/27 加 EP00 送 ep00_click、小測驗送 quiz_click）：點到 PressPlay 連結送 pressplay_click、點到 LINE（lin.ee）送 line_click，每次點擊只送一個事件到官網 GA4。

@@ -33,100 +33,139 @@
 <style>
   :root { --coral:#D91E45; --ink:#14213D; --paper:#EEF2FF; --muted:#475069; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html, body { height:100%; background:var(--paper); }
+  /* 12/15 改版：白底黑字、卡片內價格區＋兩顆並排按鈕（主＝購買、次＝看介紹），新課早鳥價最醒目，第一門課價格權重較低 */
+  html, body { background:#fff; }
   body { font-family:"Inter","Noto Sans TC","PingFang TC",sans-serif; color:var(--ink); overflow:hidden; }
-  .wrap { display:flex; align-items:stretch; gap:24px; height:100%; max-width:1320px; margin:0 auto; padding:32px 40px; }
-  a.card { flex:1 1 0; min-width:0; display:flex; align-items:center; align-self:stretch; gap:22px; background:#fff; border-radius:18px; padding:22px; text-decoration:none; color:inherit; box-shadow:0 12px 30px rgba(20,33,61,.10); transition:transform .25s ease; }
-  a.card:hover { transform:translateY(-3px); }
-  a.card:hover .btn { background:#B8173A; }
-  .pic { flex:0 0 38%; min-width:0; }
+  .wrap { display:flex; align-items:stretch; gap:28px; max-width:1320px; margin:0 auto; padding:36px 40px 42px; }
+  .card { flex:1 1 0; min-width:0; display:grid; grid-template-columns:40% 1fr; grid-template-areas:"pic head" "buy buy"; gap:22px 24px; align-content:start; background:#fff; border:1px solid #DDE2EE; border-radius:18px; padding:26px; box-shadow:0 10px 28px rgba(20,33,61,.08); }
+  .card.new { border:2px solid var(--coral); }
+  .pic { grid-area:pic; min-width:0; }
   .pic img { display:block; width:100%; height:auto; border-radius:10px; }
-  .txt { flex:1 1 auto; min-width:0; }
-  .kicker { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font:800 12px/1 "Inter",sans-serif; letter-spacing:.14em; color:#B8173A; }
-  .kicker b { background:var(--coral); color:#fff; letter-spacing:.04em; padding:5px 9px; border-radius:999px; font-family:"Noto Sans TC",sans-serif; font-weight:700; white-space:nowrap; }
-  h2 { font:900 22px/1.35 "Noto Sans TC",sans-serif; margin:12px 0 8px; }
-  .sub { font:500 15px/1.6 "Noto Sans TC",sans-serif; color:#414B66; }
-  .meta { font:500 13.5px/1.6 "Noto Sans TC",sans-serif; color:#5A6380; margin-top:8px; }
-  .row { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-top:16px; }
-  .btn { display:inline-flex; background:var(--coral); color:#fff; font:700 15px/1 "Noto Sans TC",sans-serif; padding:13px 20px; border-radius:999px; transition:background .2s; white-space:nowrap; }
-  .price { font:700 14px/1.4 "Noto Sans TC",sans-serif; }
-  .price em { font-style:normal; color:var(--coral); font-family:"Inter",sans-serif; font-weight:800; font-size:19px; }
+  .head { grid-area:head; min-width:0; }
+  .buy { grid-area:buy; min-width:0; border-top:1px solid #DDE2EE; padding-top:20px; }
+  .kicker { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font:800 12px/1 "Inter",sans-serif; letter-spacing:.14em; color:var(--muted); }
+  .kicker b { background:var(--coral); color:#fff; letter-spacing:.04em; padding:6px 11px; border-radius:999px; font:700 14px/1 "Noto Sans TC",sans-serif; white-space:nowrap; }
+  .kicker b.calm { background:var(--ink); }
+  h2 { font:900 22px/1.4 "Noto Sans TC",sans-serif; margin:12px 0 10px; color:#111; }
+  .fit { font:500 16px/1.65 "Noto Sans TC",sans-serif; color:#111; }
+  .fit strong { font-weight:900; }
+  .meta { font:500 15px/1.6 "Noto Sans TC",sans-serif; color:var(--muted); margin-top:8px; }
+  .pr { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; }
+  .pr small { font:700 15px/1 "Noto Sans TC",sans-serif; color:var(--coral); }
+  .pr .big { font:800 40px/1 "Inter",sans-serif; color:var(--coral); letter-spacing:-.01em; }
+  .pr s { font:500 16px/1 "Noto Sans TC",sans-serif; color:var(--muted); }
+  .pr .per { font:500 16px/1 "Noto Sans TC",sans-serif; color:var(--muted); }
+  .pr.calm small { color:var(--muted); }
+  .pr.calm .big { font-size:28px; color:var(--ink); }
+  .note { font:500 14px/1.6 "Noto Sans TC",sans-serif; color:var(--muted); margin-top:8px; }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+  .btn { display:flex; align-items:center; justify-content:center; text-align:center; min-height:52px; padding:12px 14px; border-radius:999px; font:700 16px/1.3 "Noto Sans TC",sans-serif; text-decoration:none; border:2px solid var(--coral); transition:background .2s, color .2s; }
+  .btn.main { background:var(--coral); color:#fff; }
+  .btn.main:hover { background:#B8173A; border-color:#B8173A; }
+  .btn.ghost { background:#fff; color:var(--coral); }
+  .btn.ghost:hover { background:#FFF4F0; }
+  .card.c1 .btn { border-color:var(--ink); }
+  .card.c1 .btn.main { background:var(--ink); color:#fff; }
+  .card.c1 .btn.main:hover { background:#000; border-color:#000; }
+  .card.c1 .btn.ghost { color:var(--ink); }
+  .card.c1 .btn.ghost:hover { background:#EEF2FF; }
+  .alum { font:500 15px/1.65 "Noto Sans TC",sans-serif; color:#111; background:#FFF4F0; border-radius:10px; padding:12px 14px; margin-top:16px; }
   @media (max-width: 1000px) {
-    .wrap { flex-direction:column; align-items:stretch; justify-content:center; height:auto; min-height:100%; padding:20px 24px; }
-    a.card { flex:none; }
-    .pic { flex-basis:32%; }
+    .wrap { flex-direction:column; padding:24px 24px 30px; gap:22px; }
+    .card { flex:none; grid-template-columns:34% 1fr; }
   }
   @media (max-width: 600px) {
-    .wrap { padding:14px 16px; gap:14px; }
-    a.card { flex-direction:column; align-items:stretch; gap:12px; padding:14px; }
-    .pic { flex:none; }
-    h2 { font-size:19px; margin:10px 0 6px; }
-    .sub { font-size:14px; }
-    .meta { font-size:13px; }
-    .row { margin-top:12px; }
+    .wrap { padding:16px 16px 24px; gap:18px; }
+    .card { grid-template-columns:1fr; grid-template-areas:"pic" "head" "buy"; gap:14px; padding:16px; }
+    h2 { font-size:20px; margin:10px 0 8px; }
+    .fit, .meta, .alum { font-size:15.5px; }
+    .note { font-size:15px; }
+    .pr .big { font-size:36px; }
+    .pr.calm .big { font-size:28px; }
+    .buy { padding-top:16px; }
+    .btns { grid-template-columns:1fr; gap:10px; }
+    .btn { font-size:17px; min-height:54px; }
   }
   body::after { content:""; position:fixed; left:0; right:0; bottom:0; height:6px; background:linear-gradient(90deg,#1F4BFF 0 25%,#007F52 25% 50%,#7B2FF7 50% 75%,#FF3B5C 75%); }
 </style>
 </head>
 <body>
 <!--
-  12/08 第二門課（前版）：兩門課並列，第二門在前。句子取自 Kolable頁面文案草稿_20261208.md 1-3／1-4。退回：上傳 線上原版備份/DTADS/hero.html。
-  12/15 00:00（台北）自動：第二門 kicker「12/15 開課」→「已開課」、按鈕「先到 PressPlay 追蹤」→「免費看 EP00、EP01」。預覽：?date=2026-12-16。不寫截止日、不寫名額。
-  Kolable 嵌入碼：<iframe src="https://designthinking-powwow.github.io/DTADS/hero.html" width="100%" height="480" style="border:0;" frameborder="0" scrolling="no"></iframe>
+  12/15 改版（查查 12/15 同意）：線上課程頁上方兩門課卡片。
+  - 第二門課：標籤「新課上線・早鳥中」、早鳥價大字 NT$1,880＋原價劃線、小字「倒數以 PressPlay 課程頁為準」；不寫名額、不寫截止日。
+  - 主按鈕＝購買（實心），次按鈕＝看介紹（框線）；電腦版並排等寬，手機上下等寬。
+  - 第一門課：標籤「熱賣中」、3 人團價用深藍小一號（權重低於新課早鳥價）。
+  - 原價只改 LIST2 一個地方。早鳥結束時：把 EARLY2 改成 false（價格區換成原價、標籤換「新課上線」）。
+  - 退回：_原檔/hero.html（12/15 前線上版）。
+  Kolable 嵌入碼（高度改 760，官網自動高度會再微調）：<iframe src="https://designthinking-powwow.github.io/DTADS/hero.html" width="100%" height="660" style="border:0;" frameborder="0" scrolling="no"></iframe>
 -->
 <div class="wrap" id="wrap">
-  <a class="card" id="c2" target="_blank" rel="noopener">
+  <div class="card new" id="c2">
     <div class="pic"><img src="img/course2_cover.webp" alt="設計思考：每個人都能用的問題解決術 課程封面" width="800" height="450" loading="eager" decoding="async"></div>
-    <div class="txt">
-      <div class="kicker">ONLINE COURSE <b id="s2"></b></div>
+    <div class="head">
+      <div class="kicker">ONLINE COURSE <b id="s2">新課上線・早鳥中</b></div>
       <h2>《設計思考：每個人都能用的問題解決術》</h2>
-      <p class="sub">手上有一個問題想解決，工作上的、生活上的都可以。</p>
+      <p class="fit"><strong>適合你，如果：</strong>工作或生活上有個問題卡住，想自己動手解決。</p>
       <p class="meta">9 集約 97 分鐘，附 Design Kit 學習單・在 PressPlay 上課</p>
-      <div class="row"><span class="btn" id="b2"></span><span class="price">早鳥價 <em>NT$1,880</em></span></div>
     </div>
-  </a>
-  <a class="card" id="c1" target="_blank" rel="noopener">
+    <div class="buy">
+      <div class="pr" id="p2"></div>
+      <p class="note" id="n2"></p>
+      <div class="btns">
+        <a class="btn main" id="b2" target="_blank" rel="noopener"></a>
+        <a class="btn ghost" id="b2b" target="_blank" rel="noopener">免費看 EP00、EP01</a>
+      </div>
+      <p class="alum">上過《別急著找答案！善用設計思考，打造你自己的人生藍圖》？這門把同一套方法用在工作和生活的問題上。</p>
+    </div>
+  </div>
+  <div class="card c1" id="c1">
     <div class="pic"><img src="img/course1_cover.webp" alt="別急著找答案！善用設計思考，打造你自己的人生藍圖 課程封面" width="1200" height="675" loading="eager" decoding="async"></div>
-    <div class="txt">
-      <div class="kicker">ONLINE COURSE <b id="s1"></b></div>
+    <div class="head">
+      <div class="kicker">ONLINE COURSE <b class="calm" id="s1">熱賣中</b></div>
       <h2>《別急著找答案！善用設計思考，打造你自己的人生藍圖》</h2>
-      <p class="sub">想轉職、想把人生方向想清楚。</p>
+      <p class="fit"><strong>適合你，如果：</strong>想轉職、想把人生方向想清楚。</p>
       <p class="meta">8 堂錄影課＋8 份學習單・在 PressPlay 上課</p>
-      <div class="row"><span class="btn" id="b1"></span><span class="price" id="p1"></span></div>
     </div>
-  </a>
+    <div class="buy">
+      <div class="pr calm"><small>3 人團</small><span class="big">NT$1,190</span><span class="per">每人・原價 NT$1,490</span></div>
+      <p class="note">3 人一起報名共 NT$3,570，實際價格以 PressPlay 課程頁為準。</p>
+      <div class="btns">
+        <a class="btn main" id="b1" target="_blank" rel="noopener">購買課程 →</a>
+        <a class="btn ghost" id="b1b" target="_blank" rel="noopener">免費看 5 分鐘課程介紹</a>
+      </div>
+    </div>
+  </div>
 </div>
 <script>
 (function () {
   // ===== 需要時才改的設定 =====
-  var C1_URL = "https://www.pressplay.cc/link/s/DE956453";   // 第一門課 短網址
-  var C2_URL = "https://www.pressplay.cc/link/s/E118A625";   // 第二門課 短網址
-  var EP00_URL = "https://youtu.be/UnSkHuQmk7o";            // 第一門課開賣前的 EP00（已過期，保留不動）
-  var LAUNCH1 = "2026-11-01";
-  var LAUNCH2 = "2026-12-15T00:00:00+08:00";                 // 第二門課開課，台北 00:00 自動切換
-  var EARLY_END = Date.parse("2026-11-25T00:00:00+08:00");   // 第一門課早鳥到 11/24，之後自動顯示 3 人團價
-  var COURSE_PLAN = Date.now() < EARLY_END ? "early" : "regular";
-  var PLANS = {
-    early:   '早鳥 <em>NT$990</em>・到 11/24（二）23:59',
-    regular: '3 人團 每人 <em>NT$1,190</em>'
-  };
-
-  var q = new URLSearchParams(location.search);
-  if (q.get("plan") && PLANS[q.get("plan")]) COURSE_PLAN = q.get("plan");
-  var today = q.get("date") || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);  // 台北日期
-  var live1 = q.get("date") ? today >= LAUNCH1 : Date.now() >= Date.parse(LAUNCH1 + "T12:00:00+08:00");
-  var now = q.get("date") ? new Date(q.get("date") + "T12:00:00+08:00") : new Date();
-  var live2 = now >= new Date(LAUNCH2);
+  var C1_URL = "https://www.pressplay.cc/link/s/DE956453";   // 第一門課_官網部落格 短網址
+  var C2_URL = "https://www.pressplay.cc/link/s/E118A625";   // 第二門課_官網部落格 短網址（301 保留 utm_content）
+  var EP00_C1 = "https://youtu.be/UnSkHuQmk7o";             // 第一門課 EP00 課程介紹（YouTube）
+  var EARLY2 = true;                                          // 第二門課早鳥中；早鳥結束改 false
+  var EARLY2_PRICE = "NT$1,880";
+  var LIST2 = "NT$2,600";                                     // 第二門課原價（PressPlay「完整課程方案」）
 
   function link(u, c) { return u + (u.indexOf("?") < 0 ? "?" : "&") + "utm_content=" + c; }
-  document.getElementById("s2").textContent = live2 ? "已開課" : "12/15 開課";
-  document.getElementById("b2").textContent = live2 ? "免費看 EP00、EP01 →" : "先到 PressPlay 追蹤 →";
-  document.getElementById("c2").href = link(C2_URL, "online-courses-hero");
+  var q = new URLSearchParams(location.search);
+  if (q.get("early") === "off") EARLY2 = false;               // 預覽早鳥結束後的樣子：?early=off
 
-  document.getElementById("s1").textContent = live1 ? "現正上線" : "11/01（日）中午開賣";
-  document.getElementById("b1").textContent = live1 ? "看課程 →" : "免費看 5 分鐘課程介紹 →";
-  document.getElementById("p1").innerHTML = PLANS[COURSE_PLAN];
-  document.getElementById("c1").href = live1 ? link(C1_URL, "home-hero") : EP00_URL;
+  var p2 = document.getElementById("p2"), n2 = document.getElementById("n2"), b2 = document.getElementById("b2");
+  if (EARLY2) {
+    p2.innerHTML = '<small>早鳥價</small><span class="big">' + EARLY2_PRICE + '</span><s>原價 ' + LIST2 + '</s>';
+    n2.textContent = "早鳥優惠中，倒數以 PressPlay 課程頁為準";
+    b2.textContent = "早鳥價購買 →";
+  } else {
+    document.getElementById("s2").textContent = "新課上線";
+    p2.innerHTML = '<small>原價</small><span class="big">' + LIST2 + '</span>';
+    n2.textContent = "實際價格與方案以 PressPlay 課程頁為準";
+    b2.textContent = "購買課程 →";
+  }
+  b2.href = link(C2_URL, "online-courses-card");
+  document.getElementById("b2b").href = link(C2_URL, "online-courses-hero");   // 沿用原本卡片連結（PressPlay 課程頁可免費看 EP00、EP01）
+
+  document.getElementById("b1").href = link(C1_URL, "home-hero");              // 沿用原本卡片連結
+  document.getElementById("b1b").href = EP00_C1;
 })();
 </script>
 <!-- 課程點擊追蹤（2026/10/17；10/20 加 LINE；10/27 加 EP00 送 ep00_click、小測驗送 quiz_click）：點到 PressPlay 連結送 pressplay_click、點到 LINE（lin.ee）送 line_click，每次點擊只送一個事件到官網 GA4。
@@ -155,20 +194,15 @@
   }, true);
 })();
 </script>
-<!-- 自動高度：電腦版維持 480；窄螢幕兩張卡直排，把實際高度傳給官網（GTM「內嵌區塊自動高度」），沒接收時照嵌入碼固定高度。 -->
+<!-- 自動高度（12/15 改版）：電腦版、手機版都量實際內容高度傳給官網（GTM「內嵌區塊自動高度」）；官網沒接收時照嵌入碼固定高度。 -->
 <script>
 (function () {
   if (window.parent === window) return;
-  var last = 0, root = document.documentElement;
+  var last = 0;
   function measure() {
-    var h = 480;
-    if (window.innerWidth <= 1000) {
-      var w = document.getElementById("wrap");
-      root.style.height = "auto"; document.body.style.height = "auto"; w.style.height = "auto"; w.style.minHeight = "0";
-      h = Math.max(480, Math.ceil(w.getBoundingClientRect().height + 8));
-      root.style.height = ""; document.body.style.height = ""; w.style.height = ""; w.style.minHeight = "";
-    }
-    if (Math.abs(h - last) < 2) return;
+    var w = document.getElementById("wrap");
+    var h = Math.ceil(w.getBoundingClientRect().height + 8);
+    if (!(h > 80) || Math.abs(h - last) < 2) return;
     last = h;
     parent.postMessage({ dtadsHeight: h }, "*");
   }
