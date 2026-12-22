@@ -290,7 +290,7 @@ footer a{font-weight:700;text-decoration:none}
       </div>
 
       <div class="field" data-f="gov">
-        <label class="check"><input type="checkbox" id="f-gov" name="isGov">我是公部門或學校單位</label>
+        <label class="check"><input type="checkbox" id="f-gov" name="isGov">我是政府機關或學校單位</label>
       </div>
 
       <div class="field hidden" data-f="govName" id="govField">
@@ -707,7 +707,7 @@ footer a{font-weight:700;text-decoration:none}
     data.append('level', formLevel);
     data.append('second', String(formSecond));
     data.append('page', location.origin + location.pathname);
-    var lead = { gongshi_type: formType ? T[formType].name : '完整版', org_kind: gov ? '公部門學校' : '企業', month: $('f-month').value };
+    var lead = { gongshi_type: formType ? T[formType].name : '完整版', org_kind: gov ? '政府機關或學校' : '企業', month: $('f-month').value };
 
     if (window.TEST) {   // ?test=1：一律不送出、模擬成功（12/09 第五版：填了 ENDPOINT 後測試也不會真的寄信）
       window.__lastSubmit = Object.fromEntries ? Object.fromEntries(data) : String(data);

@@ -8,12 +8,12 @@
 <!--
   ★ 12/08 晚改：12/15 00:00（台北）前 dt／ai／general 的課程卡仍是第一門課（照 12/08 前行為）；12/15 起才切第二門課（已開課文案）。
   ★ 12/08（查查同意）第二門課導流：新增中段卡 K-c2、文末卡 M-course2（短網址 E118A625）。dt／ai／general 的課程卡導第二門課（general 文末放 M-course2；dt／ai 在「對應產品＝線上課」時中段放 K-c2），career／edu 維持第一門課；nocourse／NO_COURSE_POSTS／企業內訓卡不變。12/15 00:00（台北）起自動改「已開課」。退回：上傳 線上原版備份/DTADS/index.html。
-  ★ 11/27 動線修正：新增 &sector=hospital／gov／npo（醫院、公部門、基金會文章的中段卡 K-hosp/K-gov/K-npo 與文末卡 M-hosp/M-gov/M-npo；連 /contactus?who=… 與 /hospitals、/government、/ngo）。沒帶 sector 的文章不變。退回：上傳 ~/查查創意/07_開發部/上傳_20261127_動線修正/線上原版備份/DTADS/index.html。
+  ★ 11/27 動線修正：新增 &sector=hospital／gov／npo（醫院、政府機關、基金會文章的中段卡 K-hosp/K-gov/K-npo 與文末卡 M-hosp/M-gov/M-npo；連 /contactus?who=… 與 /hospitals、/government、/ngo）。沒帶 sector 的文章不變。退回：上傳 ~/查查創意/07_開發部/上傳_20261127_動線修正/線上原版備份/DTADS/index.html。
   ★ 11/21 配色方案 C（全淺色頁首：淡藍 #EEF2FF、海軍藍字 #14213D、珊瑚 #D91E45、綠 #007F52）。退回：上傳 線上原版備份/DTADS/index.html。
   ★ 11/20 課程全名：線上課一律寫《別急著找答案！善用設計思考，打造你自己的人生藍圖》（查查 11/20）；Podcast《別急著找答案｜跟 Cha Cha 一起思考》不動。退回：上傳 備份_線上原版/index.html。
   ★ 11/20 POST_OVERRIDE：7 篇自然搜尋熱門文章依讀者類型指定 topic／main／card（網址沒寫才補；topic=general 視為沒寫）。退回：上傳 備份_線上原版/index.html。
   ★ 11/19 漏斗修正版（查查 11/19「我們來優化他們」）：
-    ・企業內訓卡改寫成同一套說法：問題＋形式（半天、一天或兩天，每場 30 人以內）＋適合誰，換新代號 K-bizdt3／K-bizidea3／K-bizai3／K-bizmgr3／M-biz2。
+    ・企業內訓卡改寫成同一套說法：問題＋形式（半天、一天或兩天，每場約 30 人）＋適合誰，換新代號 K-bizdt3／K-bizidea3／K-bizai3／K-bizmgr3／M-biz2。
     ・文章本身對應企業內訓（dt／ai／general，或 POST_MAIN／&main=biz）時，中段和文末都放企業內訓（不同卡），不再把 HR／主管讀者帶去線上課。
       對應線上課的文章（career／edu）照舊：中段課程卡、文末企業內訓。
     ・退回：上傳 備份_線上原版/index.html。
@@ -437,7 +437,7 @@
   };
 
   // ===== 廣告內容（文案見 03_行銷部/官網輪播廣告規劃_20261006.md）=====
-  // kicker＝類別標籤；proof＝真實、具體的說明短句〔待查查確認〕（不寫未經確認的數字、客戶名或推薦語）
+  // kicker＝類別標籤；proof＝真實、具體的說明短句（不寫未經確認的數字、客戶名或推薦語）
   // btn＝實心按鈕文字；accent＝這則的強調色（插畫風格規範），on＝按鈕上的字色（依 WCAG AA 對比選黑或白）
   // 不放課程廣告的文章（iframe 網址有 &post=文章代稱 時生效；舊文章請改用 &nocourse=1）
   var NO_COURSE_POSTS = [];
@@ -461,7 +461,7 @@
       proof: "錄影課＋學習單・隨時開始", btn: "免費看課程介紹" },
     { id: "C2", cat: "C", url: PRESSPLAY_URL, from: "2026-11-01", postLaunch: true, kicker: "線上課程・開課了", accent: "#FF3B5C", on: "#14213D",
       title: "別急著找答案！善用設計思考，打造你自己的人生藍圖",
-      sub: (Date.now() < Date.parse("2026-11-25T00:00:00+08:00") ? "線上課程開課了，早鳥到 11/24（二）23:59。" : "線上課程開課了，8 堂錄影課＋8 份學習單。"),   // 11/21：早鳥只寫截止時間，不寫名額
+      sub: "線上課程已在 PressPlay 上線，8 堂錄影課＋8 份學習單。",
       proof: "錄影課＋學習單・隨時開始", btn: "看課程介紹" },
     { id: "E", cat: "E", url: GAME_URL, kicker: "自我探索遊戲", accent: "#E6007E", on: "#FFFFFF",
       title: "下班後還在想「這樣下去好嗎」？",
@@ -481,11 +481,11 @@
       title: "今年暑假的教師研習，把設計思考帶進課堂",
       sub: "給老師的設計思考與創意思考研習：先自己走一遍，再帶回課堂。",
       proof: "帶走能直接用在課堂的活動", btn: "洽詢教師研習", worksheet: true },
-    // 公部門：尚未開發的新市場（查查 10/06：值得開發）
-    { id: "D4", cat: "D", url: CONTACT_URL, kicker: "公部門課程", step: 0, accent: "#14213D", on: "#FFFFFF",
+    // 政府機關：尚未開發的新市場（查查 10/06：值得開發）
+    { id: "D4", cat: "D", url: CONTACT_URL, kicker: "政府機關課程", step: 0, accent: "#14213D", on: "#FFFFFF",
       title: "公共服務，也可以從民眾的角度重新設計",
-      sub: "為公部門規劃的設計思考工作坊，從民眾的真實經驗出發。",
-      proof: "先聽懂民眾，再找對問題", btn: "洽詢公部門課程" },
+      sub: "為政府機關規劃的設計思考工作坊，從民眾的真實經驗出發。",
+      proof: "先聽懂民眾，再找對問題", btn: "洽詢政府機關課程" },
     // 企業創意思考工作坊（查查 10/06：除了設計思考，也教創意思考）
     { id: "D5a", cat: "D", url: CONTACT_URL, kicker: "創意思考工作坊", accent: "#7AC70C", on: "#14213D", bulb: true,
       title: "卡住的時候，缺的往往不是答案，是換個想法",
@@ -495,7 +495,7 @@
       title: "開會只有一個人在講？還是一片安靜？",
       sub: "企業創意思考工作坊：用幾個好上手的方法，讓每個人都開口，會議真的生出點子。",
       proof: "工作坊學的方法，下一場會議就能用", btn: "預約動腦會議工作坊" },
-    // 創意思考：各種卡關情境（文案〔待查查確認〕；行銷部可直接改）
+    // 創意思考：各種卡關情境（行銷部可直接改）
     { id: "D5c", cat: "D", url: CONTACT_URL, kicker: "創意思考工作坊", accent: "#7AC70C", on: "#14213D", odd: true,
       title: "大家都用 AI 想點子，結果都長得一樣？",
       sub: "AI 給的常是平均答案。企業創意思考工作坊，練的是團隊自己的原創力。",
@@ -909,7 +909,7 @@
 
   // ===== 10/24 對照測試：文章中段（第 1 格）一半讀者看原本的廣告，一半看「像文章一部分」的文字卡，11/07 比點擊率 =====
   var AB = params.get("ab") || (Math.random() < 0.5 ? "text" : "banner");
-  var BIZ_TOPICS = ["dt", "ai", "general"];          // 職場／管理／AI／設計思考 → 企業工作坊；career、edu → LINE 早鳥（開賣後→課程頁）
+  var BIZ_TOPICS = ["dt", "ai", "general"];          // 職場／管理／AI／設計思考 → 企業工作坊；career、edu → 線上課程頁
   function renderText() {
     var topic = params.get("topic") || "general", biz = BIZ_TOPICS.indexOf(topic) >= 0;
     var noCourse = params.get("nocourse") === "1" || NO_COURSE_POSTS.indexOf(params.get("post") || "") >= 0;
@@ -1122,25 +1122,25 @@
     // 11/14 查查「轉企業內訓」：直球寫法＝卡住的問題＋工作坊形式＋適合誰。換文案所以換代號（舊代號 K-bizdt／K-bizmgr／K-bizidea／K-bizfront 的點擊另計）
     { id: "K-bizdt3", group: "biz", line: "#1F4BFF", label: "企業內訓・設計思考工作坊",
       q: "新產品、新服務做不出新意，也說不清顧客到底要什麼？",
-      t: "我們到公司帶設計思考工作坊，用你們手上的真題目，回到顧客身上把問題看清楚，當天做出可以拿去試的方案。半天、一天或兩天，每場 30 人以內，適合產品、服務、行銷團隊。",
+      t: "我們到公司帶設計思考工作坊，用你們手上的真題目，回到顧客身上把問題看清楚，當天做出可以拿去試的方案。半天、一天或兩天，每場約 30 人，適合產品、服務、行銷團隊。",
       a: "聊聊你們的題目", u: CONTACT_URL, topics: { dt: 3, ai: 1, general: 2 } },
     { id: "K-bizidea3", group: "biz", line: "#FFB800", label: "企業內訓・創意思考工作坊",
       q: "開會想不出點子，或總是同樣幾個人在講？",
-      t: "創意思考工作坊到公司上，讓平常不發言的人也開口，先把點子全部攤開，再用團隊自己訂的條件挑出做得到的。半天、一天或兩天，每場 30 人以內，適合跨部門、行銷、研發團隊。",
+      t: "創意思考工作坊到公司上，讓平常不發言的人也開口，先把點子全部攤開，再用團隊自己訂的條件挑出做得到的。半天、一天或兩天，每場約 30 人，適合跨部門、行銷、研發團隊。",
       a: "聊聊你們的題目", u: CONTACT_URL, topics: { dt: 1, ai: 2, general: 2 } },
     { id: "K-bizai3", group: "biz", line: "#14213D", label: "企業內訓・AI 導入前的工作坊",
       q: "公司要導入 AI，卻還沒想清楚要解決哪一個問題？",
-      t: "我們到公司帶設計思考工作坊，讓主管和第一線一起找出哪些工作值得交給 AI、哪些要留給人，當天做出可以試的流程。半天、一天或兩天，每場 30 人以內，適合正在導入 AI 的團隊。",
+      t: "我們到公司帶設計思考工作坊，讓主管和第一線一起找出哪些工作值得交給 AI、哪些要留給人，當天做出可以試的流程。半天、一天或兩天，每場約 30 人，適合正在導入 AI 的團隊。",
       a: "聊聊你們的題目", u: CONTACT_URL, topics: { ai: 3, dt: 1, general: 1 } },
     { id: "K-bizmgr3", group: "biz", line: "#007F52", label: "企業內訓・給主管和專案團隊",
       q: "創新專案做了一輪，最後還是沒有成果？",
-      t: "我們到公司帶設計思考工作坊，從團隊真正卡住的地方開始，先對準要解決的問題，再一起把方案做出來、拿去問顧客。半天、一天或兩天，每場 30 人以內，適合主管與專案團隊。",
+      t: "我們到公司帶設計思考工作坊，從團隊真正卡住的地方開始，先對準要解決的問題，再一起把方案做出來、拿去問顧客。半天、一天或兩天，每場約 30 人，適合主管與專案團隊。",
       a: "聊聊你們的題目", u: CONTACT_URL, topics: { career: 2, dt: 2, ai: 1, general: 2 } },
     { id: "K-school", group: "biz", line: "#00897B", label: "學校工作坊",
       q: "學生不缺答案，缺的是自己找問題的機會？",
       t: "設計思考與創意思考的學校工作坊，從小學到大學，讓學生在課堂上動手解決真實的問題。",
       a: "聊聊學校的需求", u: CONTACT_URL, topics: { edu: 3 } },
-    // ---- PressPlay 第一門課（12:00 開賣後才出現；不寫價格、早鳥，不透露課程方法）----
+    // ---- PressPlay 第一門課（不寫價格與優惠，不透露課程方法）----
     // 11/14 查查「減少線上課程曝光」：課程卡只留點擊率最好的 K-cmany，只出現在 career／edu 文章（K-ep00／K-course／K-cwork／K-cparent 下架，原文在 備份_線上原版/index.html）
     { id: "K-cmany", group: "course", course: true, line: "#7B2FF7", label: "線上課《別急著找答案！善用設計思考，打造你自己的人生藍圖》",
       q: "想做的事很多，卻不知道該先從哪一件開始？",
@@ -1149,7 +1149,7 @@
     // 12/08 第二門課（只給 dt／ai／general 文章；文案查查審過，12/15 起自動改「已開課」）
     { id: "K-c2", group: "course", course: true, line: "#1F4BFF", label: "線上課《設計思考：每個人都能用的問題解決術》",
       q: "工作上的問題，換了好幾個辦法還是卡住？",
-      t: "線上課《設計思考：每個人都能用的問題解決術》：7 個單元約 84 分鐘，拿你自己手上的一個問題，從訪談、找出真正的問題，到做出原型試試看，完整走一次。不需要設計背景，主管、老師、上班族都適用。" + (c2Live() ? "已開課。" : "12/15 開課，早鳥 NT$1,880。"),
+      t: "線上課《設計思考：每個人都能用的問題解決術》：7 個單元約 84 分鐘，拿你自己手上的一個問題，從訪談、找出真正的問題，到做出原型試試看，完整走一次。不需要設計背景，主管、老師、上班族都適用。" + (c2Live() ? "已在 PressPlay 上線。" : "12/15 開課。"),
       a: "看看課程內容", u: PRESSPLAY2_URL, topics: { dt: 3, ai: 2, general: 2 } }
   ];
   var RESERVE = [];   // 候補：每月汰換最差 2 張時，在這裡先寫好新卡（只能導企業內訓或 PressPlay 課程）
@@ -1165,16 +1165,16 @@
       a: c2Live() ? "看看課程內容" : "追蹤課程", u: PRESSPLAY2_URL },
     biz: { id: "M-biz2", group: "biz", line: "#1F4BFF", label: "企業內訓｜設計思考・創意思考",
       q: "你們團隊也卡在類似的問題嗎？",
-      t: "我們到公司帶設計思考、創意思考工作坊，半天、一天或兩天，每場 30 人以內，用你們正在處理的題目來練。把題目告訴我們，2 個工作天內回信。",
+      t: "我們到公司帶設計思考、創意思考工作坊，半天、一天或兩天，每場約 30 人，用你們正在處理的題目來練。把題目告訴我們，2 個工作天內回信。",
       a: "聊聊你們的題目", u: CONTACT_URL }
   };
-  // 11/27 動線修正（查查同意）：醫院／公部門／基金會文章用 &sector=hospital|gov|npo，中段與文末改放對應單位卡（主連結＝帶 who 的表單，次連結＝專屬頁）。
+  // 11/27 動線修正（查查同意）：醫院／政府機關／基金會文章用 &sector=hospital|gov|npo，中段與文末改放對應單位卡（主連結＝帶 who 的表單，次連結＝專屬頁）。
   // 沒有 sector 參數的文章（企業篇等）完全不受影響。
   var SECTOR = {
     hospital: { mid: { id: "K-hosp", group: "biz", line: "#007F52", label: "醫院與診所｜設計思考工作坊", q: "醫院也卡在類似的地方？", t: "我們到院內帶設計思考工作坊，醫師、護理、藥劑、行政同仁同一組，從病人走過的流程找出可以先改的一步。可以排週末。", a: "聊聊醫院的需求", u: "https://www.designthinking.com.tw/contactus?who=hospital", a2: "看醫院工作坊介紹", u2: "https://www.designthinking.com.tw/hospitals", topics: {} },
       main: { id: "M-hosp", group: "biz", line: "#007F52", label: "醫院與診所｜設計思考工作坊", q: "院內也想從病人的經驗開始改？", t: "我們到院內帶工作坊，用你們正在處理的題目來練：病人體驗、跨單位交接、醫護研習都可以。告訴我們單位和人數，2 個工作天內回信。", a: "聊聊醫院的需求", u: "https://www.designthinking.com.tw/contactus?who=hospital", a2: "看醫院工作坊介紹", u2: "https://www.designthinking.com.tw/hospitals" } },
-    gov: { mid: { id: "K-gov", group: "biz", line: "#007F52", label: "政府與公部門｜設計思考工作坊", q: "機關或計畫也想從民眾的經驗出發？", t: "我們帶計畫裡的業者工作坊，也可以為機關同仁規劃研習，從一項想改善的服務開始。可以配合採購與核銷。", a: "聊聊機關或計畫的需求", u: "https://www.designthinking.com.tw/contactus?who=gov", a2: "看公部門工作坊介紹", u2: "https://www.designthinking.com.tw/government", topics: {} },
-      main: { id: "M-gov", group: "biz", line: "#007F52", label: "政府與公部門｜設計思考工作坊", q: "計畫或機關研習要找講師？", t: "設計思考工作坊從你們手上的真實題目開始，同仁不需要設計背景。告訴我們計畫或機關、對象和時間，2 個工作天內回信。", a: "聊聊機關或計畫的需求", u: "https://www.designthinking.com.tw/contactus?who=gov", a2: "看公部門工作坊介紹", u2: "https://www.designthinking.com.tw/government" } },
+    gov: { mid: { id: "K-gov", group: "biz", line: "#007F52", label: "政府機關｜設計思考工作坊", q: "機關或計畫也想從民眾的經驗出發？", t: "我們帶計畫裡的業者工作坊，也可以為機關同仁規劃研習，從一項想改善的服務開始。可以配合採購與核銷。", a: "聊聊機關或計畫的需求", u: "https://www.designthinking.com.tw/contactus?who=gov", a2: "看政府機關工作坊介紹", u2: "https://www.designthinking.com.tw/government", topics: {} },
+      main: { id: "M-gov", group: "biz", line: "#007F52", label: "政府機關｜設計思考工作坊", q: "計畫或機關研習要找講師？", t: "設計思考工作坊從你們手上的真實題目開始，同仁不需要設計背景。告訴我們計畫或機關、對象和時間，2 個工作天內回信。", a: "聊聊機關或計畫的需求", u: "https://www.designthinking.com.tw/contactus?who=gov", a2: "看政府機關工作坊介紹", u2: "https://www.designthinking.com.tw/government" } },
     npo: { mid: { id: "K-npo", group: "biz", line: "#007F52", label: "基金會與 NGO｜設計思考工作坊", q: "想讓同仁和志工更懂服務對象？", t: "我們帶同仁與志工的設計思考工作坊，從服務對象的經驗開始討論，也能替募款、倡議找新點子。", a: "聊聊基金會的需求", u: "https://www.designthinking.com.tw/contactus?who=npo", a2: "看基金會與 NGO 工作坊介紹", u2: "https://www.designthinking.com.tw/ngo", topics: {} },
       main: { id: "M-npo", group: "biz", line: "#007F52", label: "基金會與 NGO｜設計思考工作坊", q: "基金會的題目，也可以用工作坊一起想", t: "同仁與志工研習、年度共識營都可以談，活動或營隊裡的共創環節也能一起規劃。告訴我們單位、對象和人數，2 個工作天內回信。", a: "聊聊基金會的需求", u: "https://www.designthinking.com.tw/contactus?who=npo", a2: "看基金會與 NGO 工作坊介紹", u2: "https://www.designthinking.com.tw/ngo" } }
   };

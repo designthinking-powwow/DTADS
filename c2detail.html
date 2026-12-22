@@ -6,9 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第二門課介紹</title>
 <!--
-  12/08 第二門課介紹（前版，12/15 前）：文字取自 Kolable頁面文案草稿_20261208.md 1-4；版型沿用 c1detail.html。放在 /online-courses 第一門課介紹（c1detail）前面。
-  12/15 00:00（台北）自動：按鈕「先到 PressPlay 追蹤」→「免費看 EP00、EP01」「到 PressPlay 購買」，「怎麼開始」換後版段落。預覽：?date=2026-12-16。不寫截止日、不寫名額。
-  12/15 改版（查查 12/15 同意）：「怎麼開始」改成早鳥價大字＋原價劃線＋兩顆並排按鈕（主＝早鳥價購買、次＝免費看 EP00、EP01）；手機內文字級 ≥15px。早鳥結束把 EARLY2 改 false。退回：_原檔/c2detail.html。
+  12/08 第二門課介紹：版型沿用 c1detail.html，放在 /online-courses 第一門課介紹（c1detail）前面。
+  12/22：課程已在 PressPlay 上線，「怎麼開始」不寫價格與優惠；主按鈕到 PressPlay 課程頁，次按鈕免費看 EP00、EP01。
   Kolable 嵌入碼：<iframe src="https://designthinking-powwow.github.io/DTADS/c2detail.html" width="100%" height="1180" style="border:0;" frameborder="0" scrolling="no"></iframe>
 -->
 <style id="dtfont">
@@ -81,7 +80,7 @@
   .fq p a { color:var(--ink); font-weight:700; text-underline-offset:3px; }
   .fq.todo { border-style:dashed; border-color:var(--coral); background:var(--soft); }
   .fq.todo p { color:var(--coral); font-weight:700; }
-  /* 12/15 改版：早鳥價區＋主／次按鈕 */
+  /* 主／次按鈕 */
   .pbox { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 14px; margin-top:20px; }
   .pbox small { font:700 16px/1 "Noto Sans TC",sans-serif; color:var(--coral); }
   .pbox .big { font:800 48px/1 Inter,sans-serif; color:var(--coral); letter-spacing:-.01em; }
@@ -160,29 +159,15 @@
   <div class="sec">
     <div class="k">怎麼開始</div>
     <p class="lead" id="start" style="margin-top:14px">先免費看 EP00 課程介紹和 EP01 什麼是設計思考（兩集共約 12 分鐘），覺得適合再買。</p>
-    <div class="pbox" id="pbox"></div>
-    <p class="pnote" id="pnote"></p>
+    <p class="pnote" id="pnote">已在 PressPlay 上線，課程介紹、試看與購買都在 PressPlay 課程頁。</p>
     <div class="pair"><a class="btn main" id="btn" target="_blank" rel="noopener"></a><a class="btn ghost" id="btn2" target="_blank" rel="noopener">免費看 EP00、EP01</a></div>
   </div>
 </div>
 <script>
 (function () {
   var URL2 = "https://www.pressplay.cc/link/s/E118A625?utm_content=online-courses";   // 第二門課_官網部落格 短網址（301 保留 utm_content）
-  var EARLY2 = true;                 // 早鳥中；早鳥結束改 false
-  var EARLY2_PRICE = "NT$1,880";
-  var LIST2 = "NT$2,600";            // 原價（PressPlay「完整課程方案」）
-  var q = new URLSearchParams(location.search);
-  if (q.get("early") === "off") EARLY2 = false;   // 預覽早鳥結束後：?early=off
-  var pbox = document.getElementById("pbox"), pnote = document.getElementById("pnote"), btn = document.getElementById("btn");
-  if (EARLY2) {
-    pbox.innerHTML = '<small>早鳥價</small><span class="big">' + EARLY2_PRICE + '</span><s>原價 ' + LIST2 + '</s>';
-    pnote.textContent = "早鳥優惠中，倒數以 PressPlay 課程頁為準";
-    btn.textContent = "早鳥價購買 →";
-  } else {
-    pbox.innerHTML = '<small>原價</small><span class="big">' + LIST2 + '</span>';
-    pnote.textContent = "實際價格與方案以 PressPlay 課程頁為準";
-    btn.textContent = "購買課程 →";
-  }
+  var btn = document.getElementById("btn");
+  btn.textContent = "到 PressPlay 看課程頁 →";
   btn.href = URL2;
   document.getElementById("btn2").href = URL2;
 })();

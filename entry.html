@@ -6,19 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>首頁第一屏（兩扇門）</title>
 <!--
-  ★ 11/27 動線修正（查查 11/27 同意）：單位按鈕直連專屬頁：公部門・計畫 → /government、醫院・診所 → /hospitals、基金會・NPO → /ngo（原本連 /schools-public-sector?go=sectors，已不會捲動）。退回：上傳 ~/查查創意/07_開發部/上傳_20261127_動線修正/線上原版備份/DTADS/entry.html。
+  ★ 11/27 動線修正（查查 11/27 同意）：單位按鈕直連專屬頁：政府機關・計畫 → /government、醫院・診所 → /hospitals、基金會・NPO → /ngo（原本連 /schools-public-sector?go=sectors，已不會捲動）。退回：上傳 ~/查查創意/07_開發部/上傳_20261127_動線修正/線上原版備份/DTADS/entry.html。
   ★ 11/21 晚（查查：「自己下面空空的」）：給自己門加「課程裡有」三格（8 堂錄影課／8 份學習單／隨時開始），只在電腦版；不放學員回饋（查查選）。
   ★ 11/21 晚（查查：「選擇不是重點，直接買課」）：給自己門只留「到 PressPlay 看課程 →」（短網址 DE956453，官網共用）＋「先看 5 分鐘介紹 ▶」；拿掉看個人學習頁、直接看線上課程、免費 20 題／週報按鈕。
   ★ 11/21 晚（查查：「活動只有兩項？」）：「想辦活動」改「想找哪一種？」6 顆：設計思考／創意思考／未來思考工作坊（連 /enterprise?go=formats 三個方向段）、共識營（/workshops 題目庫，含年度策略題）、創意團建、創新黑客松；手機併進單位按鈕：多一顆「設計・創意・未來思考工作坊」。退回：上傳 線上原版備份/entry.html。
   ★ 11/21 走查修正：帶團隊門加「想辦活動：創意團建 →、創新黑客松 →」（連 /enterprise?go=teambuilding／hackathon，GTM 捲到那一段）；「醫院・診所」「基金會・NPO 活動」改連 /schools-public-sector?go=sectors，同分頁開。以首頁分眾包的新插畫版為基底。退回：上傳 線上原版備份/DTADS/entry.html。
   ★ 11/21 首頁分眾改版（查查：「分辨不出來個人的是什麼？」）
   - 第一屏＝滿版淡藍頁首（和 /contactus、/enterprise 一樣），不再是白底上浮的圓角卡片。
-  - 兩扇一樣大的門：左「帶團隊」（企業・學校・公部門・醫院・基金會，鈷藍，主推放前面）／右「給自己｜線上課程與免費資源」（珊瑚）。
+  - 兩扇一樣大的門：左「帶團隊」（企業・學校・政府機關・醫院・基金會，鈷藍，主推放前面）／右「給自己｜線上課程與免費資源」（珊瑚）。
   - 帶團隊門裡有「你是哪一種單位」小按鈕，老師、承辦人、醫院、基金會一次就到對的頁。
   - 下方一條紫色「還不確定設計思考是什麼？」→ /designthinking、/blog、learn 子網域。
   - 插畫：img/home_hero.webp（右上）、img/door_team.webp、img/door_self.webp、img/door_learn.webp（查查重新上色後，重跑 工具/壓插畫.sh 覆蓋即可，檔名不變）。
   - ★ 個人頁 /personal 還沒在 Kolable 建好之前，PERSONAL_LIVE 設 false：「看個人學習頁」會改連 /online-courses。建好後改 true 再上傳。
-  - 早鳥字樣：本檔不寫價格與名額。
+  - 本檔不寫價格與名額。
   - 退回：線上原版備份/DTADS/entry.html
   - GA4 事件（交給官網 GTM tag 57 轉送）：home_entry_view {b2b_copy:"v4", b2c_copy:"door"}、home_entry_b2b {copy, target}、home_entry_b2c {copy, target}
   - Kolable 嵌入碼不變（高度由 GTM tag 31 自動調；建議把固定高度改成 900 當保底）：
@@ -173,7 +173,7 @@
       <div>
         <div class="k">設計思考・創意思考・未來思考</div>
         <h1>幫團隊找工作坊，還是想自己學？</h1>
-        <p class="lead">我們到企業、學校、公部門帶<b>工作坊</b>，15 年超過三百場；也把同一套方法做成給個人的<b>線上課程</b>。選一扇門，直接看你要的資訊。</p>
+        <p class="lead">我們到企業、學校、政府機關帶<b>工作坊</b>，從 2011 年開始推廣設計思考，至今超過三百場；也把同一套方法做成給個人的<b>線上課程</b>。選一扇門，直接看你要的資訊。</p>
       </div>
       <img class="hero-img" src="img/home_hero.webp" width="960" height="1180" alt="五個人圍著白板貼便利貼討論">
     </header>
@@ -183,7 +183,7 @@
       <section class="door team" aria-labelledby="d1">
         <div class="dh">
           <div>
-            <div class="tag"><b>帶團隊</b><span>企業・學校・公部門・醫院・基金會</span></div>
+            <div class="tag"><b>帶團隊</b><span>企業・學校・政府機關・醫院・基金會</span></div>
             <h2 id="d1">幫團隊辦一場工作坊</h2>
             <p><span class="long">新產品沒新意、不懂顧客要什麼、開會想不出點子？我們到你們單位帶<b>設計思考、創意思考、未來思考</b>的<b>工作坊、共識營、創意團建、創新黑客松</b>，半天到兩天，用你們的真題目，做出能拿去試的方案。</span><span class="short">到你們單位帶工作坊、共識營、創意團建、創新黑客松，半天到兩天，用真題目做出能試的方案。</span></p>
           </div>
@@ -207,7 +207,7 @@
           <div class="chips">
             <a class="chip" href="https://www.designthinking.com.tw/workshops" target="_top" data-door="b2b" data-target="workshops">企業：工作坊題目庫 <i>→</i></a>
             <a class="chip" href="https://www.designthinking.com.tw/schools-public-sector" target="_top" data-door="b2b" data-target="schools">學校・教師研習 <i>→</i></a>
-            <a class="chip" href="https://www.designthinking.com.tw/government" target="_top" data-door="b2b" data-target="public">公部門・計畫 <i>→</i></a>
+            <a class="chip" href="https://www.designthinking.com.tw/government" target="_top" data-door="b2b" data-target="public">政府機關・計畫 <i>→</i></a>
             <a class="chip" href="https://www.designthinking.com.tw/hospitals" target="_top" data-door="b2b" data-target="healthcare">醫院・診所 <i>→</i></a>
             <a class="chip" href="https://www.designthinking.com.tw/ngo" target="_top" data-door="b2b" data-target="npo">基金會・NPO <i>→</i></a>
             <a class="chip m-only" href="https://www.designthinking.com.tw/enterprise?go=formats" target="_top" data-door="b2b" data-target="three">設計・創意・未來思考工作坊 <i>→</i></a>
@@ -254,11 +254,11 @@
     </nav>
 
     <div class="proof">
-      <span class="n">15 年・超過三百場工作坊</span>
+      <span class="n">2011 年開始推廣設計思考・超過三百場工作坊</span>
       <span class="c">合作過超過 100 個企業、政府與學校單位</span>
     </div>
-    <div class="marquee" aria-label="合作單位：Google、LINE Taiwan、羅氏藥廠、楊森藥廠、南山人壽、國泰世華銀行、中國信託、新光人壽、台灣人壽、遠傳電信、新思科技、Suntory、美律實業、苗林實業、iKala、宜睿智慧、織山工作室、第一銀行、合作金庫、土地銀行、精誠資訊、Pinkoi、文化部、教育部、交通部、台灣設計研究院、工研院、台灣大學、政治大學、淡江大學、輔仁大學、明志科技大學、南投高中、學學實驗教育機構、兒福聯盟">
-      <ul class="track" aria-hidden="true"><li>Google</li><li>LINE Taiwan</li><li>羅氏藥廠</li><li>楊森藥廠</li><li>南山人壽</li><li>國泰世華銀行</li><li>中國信託</li><li>新光人壽</li><li>台灣人壽</li><li>遠傳電信</li><li>新思科技</li><li>Suntory</li><li>美律實業</li><li>苗林實業</li><li>iKala</li><li>宜睿智慧</li><li>織山工作室</li><li>第一銀行</li><li>合作金庫</li><li>土地銀行</li><li>精誠資訊</li><li>Pinkoi</li><li>文化部</li><li>教育部</li><li>交通部</li><li>台灣設計研究院</li><li>工研院</li><li>台灣大學</li><li>政治大學</li><li>淡江大學</li><li>輔仁大學</li><li>明志科技大學</li><li>南投高中</li><li>學學實驗教育機構</li><li>兒福聯盟</li><li>Google</li><li>LINE Taiwan</li><li>羅氏藥廠</li><li>楊森藥廠</li><li>南山人壽</li><li>國泰世華銀行</li><li>中國信託</li><li>新光人壽</li><li>台灣人壽</li><li>遠傳電信</li><li>新思科技</li><li>Suntory</li><li>美律實業</li><li>苗林實業</li><li>iKala</li><li>宜睿智慧</li><li>織山工作室</li><li>第一銀行</li><li>合作金庫</li><li>土地銀行</li><li>精誠資訊</li><li>Pinkoi</li><li>文化部</li><li>教育部</li><li>交通部</li><li>台灣設計研究院</li><li>工研院</li><li>台灣大學</li><li>政治大學</li><li>淡江大學</li><li>輔仁大學</li><li>明志科技大學</li><li>南投高中</li><li>學學實驗教育機構</li><li>兒福聯盟</li></ul>
+    <div class="marquee" aria-label="合作單位：Google、LINE Taiwan、羅氏藥廠、楊森藥廠、南山人壽、國泰世華銀行、中國信託、新光人壽、台灣人壽、遠傳電信、新思科技、Suntory、美律實業、苗林實業、iKala、宜睿智慧、織山工作室、第一銀行、合作金庫、土地銀行、精誠資訊、Pinkoi、文化部、教育部、交通部、台灣設計研究院、工研院、臺灣大學、政治大學、淡江大學、輔仁大學、明志科技大學、南投高中、學學實驗教育機構、兒福聯盟">
+      <ul class="track" aria-hidden="true"><li>Google</li><li>LINE Taiwan</li><li>羅氏藥廠</li><li>楊森藥廠</li><li>南山人壽</li><li>國泰世華銀行</li><li>中國信託</li><li>新光人壽</li><li>台灣人壽</li><li>遠傳電信</li><li>新思科技</li><li>Suntory</li><li>美律實業</li><li>苗林實業</li><li>iKala</li><li>宜睿智慧</li><li>織山工作室</li><li>第一銀行</li><li>合作金庫</li><li>土地銀行</li><li>精誠資訊</li><li>Pinkoi</li><li>文化部</li><li>教育部</li><li>交通部</li><li>台灣設計研究院</li><li>工研院</li><li>臺灣大學</li><li>政治大學</li><li>淡江大學</li><li>輔仁大學</li><li>明志科技大學</li><li>南投高中</li><li>學學實驗教育機構</li><li>兒福聯盟</li><li>Google</li><li>LINE Taiwan</li><li>羅氏藥廠</li><li>楊森藥廠</li><li>南山人壽</li><li>國泰世華銀行</li><li>中國信託</li><li>新光人壽</li><li>台灣人壽</li><li>遠傳電信</li><li>新思科技</li><li>Suntory</li><li>美律實業</li><li>苗林實業</li><li>iKala</li><li>宜睿智慧</li><li>織山工作室</li><li>第一銀行</li><li>合作金庫</li><li>土地銀行</li><li>精誠資訊</li><li>Pinkoi</li><li>文化部</li><li>教育部</li><li>交通部</li><li>台灣設計研究院</li><li>工研院</li><li>臺灣大學</li><li>政治大學</li><li>淡江大學</li><li>輔仁大學</li><li>明志科技大學</li><li>南投高中</li><li>學學實驗教育機構</li><li>兒福聯盟</li></ul>
     </div>
   </div>
 </main>

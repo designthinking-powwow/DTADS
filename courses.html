@@ -8,10 +8,7 @@
 <!--
   ★ 11/21 配色方案 C（全淺色頁首：淡藍 #EEF2FF、海軍藍字 #14213D、珊瑚 #D91E45、綠 #007F52）。退回：上傳 線上原版備份/DTADS/courses.html。
   官網首頁 ⑤「自己學：線上課程」卡片（2026/10/15 製作）。區塊標題與說明在 Kolable 打字，這裡只放卡片。
-  - 依台北日期自動換字：第一門課 11/01 前「11/01 上線」＋連到 EP00「免費看 5 分鐘課程介紹」（10/27）→ 之後「現正上線」＋連到 PressPlay「看課程」；第二門課 11/17 起才出現（之前不曝光，避免搶第一門課）
-  - 11/20：早鳥只寫截止時間，11/25 00:00（台北）起 COURSE1_PLAN 自動換 "regular"
-  - 第二門課短網址做好後填進 COURSE2_URL（空字串＝卡片不能點，只顯示日期）
-  - 預覽：?date=2026-11-20、?plan=regular
+  - 12/22：兩門課都已在 PressPlay 上線，卡片不寫價格與優惠，連到 PressPlay 課程頁。
   - Kolable 嵌入碼：<iframe src="https://designthinking-powwow.github.io/DTADS/courses.html" width="100%" height="760" style="border:0;" frameborder="0" scrolling="no"></iframe>
 -->
 <style id="dtfont">
@@ -91,26 +88,24 @@
   // ===== 需要時才改的設定 =====
   var COURSE1_URL = "https://www.pressplay.cc/link/s/DE956453";   // 第一門課_官網部落格 短網址
   var EP00_URL = "https://youtu.be/UnSkHuQmk7o";                   // 11/01 前（10/27 起）：第一門課卡片連到 EP00 免費課程介紹
-  var COURSE1_PLAN = Date.now() < Date.parse("2026-11-25T00:00:00+08:00") ? "early" : "regular";   // 11/20：早鳥到 11/24 23:59，之後自動換 3 人團價                                      // ★ 早鳥賣完改 "regular"
-  var COURSE2_URL = "";                                             // ★ 第二門課短網址（11/17 前做好填入）
+  var COURSE2_URL = "https://www.pressplay.cc/link/s/E118A625";   // 第二門課_官網部落格 短網址（與 hero.html 相同）
   var PODCAST = { Apple: "https://podcasts.apple.com/tw/podcast/id6819133837", Spotify: "https://open.spotify.com/show/6G9ORPWiRvZEcRvT6Uax8y",
                   KKBOX: "https://podcast.kkbox.com/tw/channel/Lab7sI8O4jH_rWU572", YouTube: "https://www.youtube.com/channel/UC-qiZ2NTmw8uukEF1LY1Jvg/podcasts" };
   var SUBSCRIBE_URL = "https://chachacreative101.substack.com/subscribe";
 
   var q = new URLSearchParams(location.search);
-  if (q.get("plan")) COURSE1_PLAN = q.get("plan");
   var today = q.get("date") || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);   // 台北日期
   function utm(u) { return u + (u.indexOf("?") < 0 ? "?" : "&") + "utm_content=home-courses"; }
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
   var live1 = (new URLSearchParams(location.search).get("date") ? today >= "2026-11-01" : Date.now() >= Date.parse("2026-11-01T12:00:00+08:00"));
-  var c1chip = (live1 ? "現正上線" : "11/01 上線") + "・" + (COURSE1_PLAN === "regular" ? "3 人團 每人 NT$1,190" : "早鳥 NT$990");
+  var c1chip = "已在 PressPlay 上線";
   var html = '<a class="cc" target="_blank" rel="noopener" href="' + (live1 ? utm(COURSE1_URL) : EP00_URL) + '">' +
     '<img src="img/course1_cover.webp" alt="別急著找答案！課程封面">' +
     '<div class="b"><span class="chip" style="background:var(--coral)">' + c1chip + '</span>' +
     '<h3>別急著找答案！善用設計思考，打造你自己的人生藍圖</h3>' +
     '<p>不知道下一步往哪走？8 堂課、8 份學習單，用設計思考的方法，一步一步做出屬於你的人生原型。</p>' +
-    '<span class="go" style="color:var(--coral)">' + (live1 ? "看課程 →" : "免費看 5 分鐘課程介紹 →") + '</span>' +
+    '<span class="go" style="color:var(--coral)">' + (live1 ? "到 PressPlay 看課程頁 →" : "免費看 5 分鐘課程介紹 →") + '</span>' +
     (live1 ? "" : '<span class="go-sub">11/01（日）中午在 PressPlay 開賣</span>') + '</div></a>';
 
   // 第二門課：11/17 起才出現
@@ -119,10 +114,10 @@
     var tag = COURSE2_URL ? "a" : "div";
     html += '<' + tag + ' class="cc"' + (COURSE2_URL ? ' target="_blank" rel="noopener" href="' + utm(COURSE2_URL) + '"' : "") + '>' +
       '<img src="img/course2_cover.webp" alt="設計思考：每個人都能用的問題解決術 課程封面">' +
-      '<div class="b"><span class="chip" style="background:var(--cobalt)">' + (live2 ? "現正上線" : "12/15 上線") + '</span>' +
+      '<div class="b"><span class="chip" style="background:var(--cobalt)">' + (live2 ? "已在 PressPlay 上線" : "12/15 上線") + '</span>' +
       '<h3>設計思考：每個人都能用的問題解決術</h3>' +
       '<p>工作和生活裡的問題，都能用同一套步驟拆開來想。從找到真正的問題到做出原型，一次學會。</p>' +
-      '<span class="go" style="color:var(--cobalt)">' + (live2 ? "看課程 →" : (COURSE2_URL ? "先追蹤，上線第一個知道 →" : "12/15 上線")) + '</span></div></' + tag + '>';
+      '<span class="go" style="color:var(--cobalt)">' + (live2 ? "到 PressPlay 看課程頁 →" : (COURSE2_URL ? "先追蹤，上線第一個知道 →" : "12/15 上線")) + '</span></div></' + tag + '>';
   }
 
   var plats = Object.keys(PODCAST).map(function (k) { return '<a target="_blank" rel="noopener" href="' + PODCAST[k] + '">' + k + '</a>'; }).join("・");

@@ -8,9 +8,6 @@
 <!--
   ★ 11/21 配色方案 C（全淺色頁首：淡藍 #EEF2FF、海軍藍字 #14213D、珊瑚 #D91E45、綠 #007F52）。退回：上傳 線上原版備份/DTADS/hero.html。
   官網首頁第一屏：第一門課橫幅（2026/10/15 製作）
-  - 依台北日期自動換字：11/01 前「11/01（日）開賣」＋按鈕「免費看 5 分鐘課程介紹」連到 EP00（10/27，不倒數、不再連 LINE），11/01 起「現正上線」＋「看課程」連到 PressPlay
-  - 11/20：改成深色底（跟 /workshops、/enterprise 頁首一致）；早鳥只寫截止時間、不寫名額，11/25 00:00（台北）起自動換成 3 人團價（EARLY_END）
-  - 預覽：?date=2026-11-02、?plan=regular
   - Kolable 嵌入碼：<iframe src="https://designthinking-powwow.github.io/DTADS/hero.html" width="100%" height="480" style="border:0;" frameborder="0" scrolling="no"></iframe>
 -->
 <style id="dtfont">
@@ -33,7 +30,7 @@
 <style>
   :root { --coral:#D91E45; --ink:#14213D; --paper:#EEF2FF; --muted:#475069; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  /* 12/15 改版：白底黑字、卡片內價格區＋兩顆並排按鈕（主＝購買、次＝看介紹），新課早鳥價最醒目，第一門課價格權重較低 */
+  /* 12/15 改版：白底黑字、兩顆並排按鈕（主＝PressPlay 課程頁、次＝看介紹） */
   html, body { background:#fff; }
   body { font-family:"Inter","Noto Sans TC","PingFang TC",sans-serif; color:var(--ink); overflow:hidden; }
   .wrap { display:flex; align-items:stretch; gap:28px; max-width:1320px; margin:0 auto; padding:36px 40px 42px; }
@@ -91,26 +88,20 @@
 </head>
 <body>
 <!--
-  12/15 改版（查查 12/15 同意）：線上課程頁上方兩門課卡片。
-  - 第二門課：標籤「新課上線・早鳥中」、早鳥價大字 NT$1,880＋原價劃線、小字「倒數以 PressPlay 課程頁為準」；不寫名額、不寫截止日。
-  - 主按鈕＝購買（實心），次按鈕＝看介紹（框線）；電腦版並排等寬，手機上下等寬。
-  - 第一門課：標籤「熱賣中」、3 人團價用深藍小一號（權重低於新課早鳥價）。
-  - 原價只改 LIST2 一個地方。早鳥結束時：把 EARLY2 改成 false（價格區換成原價、標籤換「新課上線」）。
-  - 退回：_原檔/hero.html（12/15 前線上版）。
-  Kolable 嵌入碼（高度改 760，官網自動高度會再微調）：<iframe src="https://designthinking-powwow.github.io/DTADS/hero.html" width="100%" height="660" style="border:0;" frameborder="0" scrolling="no"></iframe>
+  12/22 改版：線上課程頁上方兩門課卡片。兩門課都已在 PressPlay 上線，卡片不寫價格與優惠，按鈕連到 PressPlay 課程頁。
+  Kolable 嵌入碼：<iframe src="https://designthinking-powwow.github.io/DTADS/hero.html" width="100%" height="660" style="border:0;" frameborder="0" scrolling="no"></iframe>
 -->
 <div class="wrap" id="wrap">
   <div class="card new" id="c2">
     <div class="pic"><img src="img/course2_cover.webp" alt="設計思考：每個人都能用的問題解決術 課程封面" width="800" height="450" loading="eager" decoding="async"></div>
     <div class="head">
-      <div class="kicker">ONLINE COURSE <b id="s2">新課上線・早鳥中</b></div>
+      <div class="kicker">ONLINE COURSE <b id="s2">已在 PressPlay 上線</b></div>
       <h2>《設計思考：每個人都能用的問題解決術》</h2>
       <p class="fit"><strong>適合你，如果：</strong>工作或生活上有個問題卡住，想自己動手解決。</p>
       <p class="meta">9 集約 97 分鐘，附 Design Kit 學習單・在 PressPlay 上課</p>
     </div>
     <div class="buy">
-      <div class="pr" id="p2"></div>
-      <p class="note" id="n2"></p>
+      <p class="note" id="n2">課程介紹、試看與購買都在 PressPlay 課程頁。</p>
       <div class="btns">
         <a class="btn main" id="b2" target="_blank" rel="noopener"></a>
         <a class="btn ghost" id="b2b" target="_blank" rel="noopener">免費看 EP00、EP01</a>
@@ -121,16 +112,15 @@
   <div class="card c1" id="c1">
     <div class="pic"><img src="img/course1_cover.webp" alt="別急著找答案！善用設計思考，打造你自己的人生藍圖 課程封面" width="1200" height="675" loading="eager" decoding="async"></div>
     <div class="head">
-      <div class="kicker">ONLINE COURSE <b class="calm" id="s1">熱賣中</b></div>
+      <div class="kicker">ONLINE COURSE <b class="calm" id="s1">已在 PressPlay 上線</b></div>
       <h2>《別急著找答案！善用設計思考，打造你自己的人生藍圖》</h2>
       <p class="fit"><strong>適合你，如果：</strong>想轉職、想把人生方向想清楚。</p>
       <p class="meta">8 堂錄影課＋8 份學習單・在 PressPlay 上課</p>
     </div>
     <div class="buy">
-      <div class="pr calm"><small>3 人團</small><span class="big">NT$1,190</span><span class="per">每人・原價 NT$1,490</span></div>
-      <p class="note">3 人一起報名共 NT$3,570，實際價格以 PressPlay 課程頁為準。</p>
+      <p class="note">課程介紹與購買都在 PressPlay 課程頁。</p>
       <div class="btns">
-        <a class="btn main" id="b1" target="_blank" rel="noopener">購買課程 →</a>
+        <a class="btn main" id="b1" target="_blank" rel="noopener">到 PressPlay 看課程頁 →</a>
         <a class="btn ghost" id="b1b" target="_blank" rel="noopener">免費看 5 分鐘課程介紹</a>
       </div>
     </div>
@@ -142,25 +132,10 @@
   var C1_URL = "https://www.pressplay.cc/link/s/DE956453";   // 第一門課_官網部落格 短網址
   var C2_URL = "https://www.pressplay.cc/link/s/E118A625";   // 第二門課_官網部落格 短網址（301 保留 utm_content）
   var EP00_C1 = "https://youtu.be/UnSkHuQmk7o";             // 第一門課 EP00 課程介紹（YouTube）
-  var EARLY2 = true;                                          // 第二門課早鳥中；早鳥結束改 false
-  var EARLY2_PRICE = "NT$1,880";
-  var LIST2 = "NT$2,600";                                     // 第二門課原價（PressPlay「完整課程方案」）
 
   function link(u, c) { return u + (u.indexOf("?") < 0 ? "?" : "&") + "utm_content=" + c; }
-  var q = new URLSearchParams(location.search);
-  if (q.get("early") === "off") EARLY2 = false;               // 預覽早鳥結束後的樣子：?early=off
-
-  var p2 = document.getElementById("p2"), n2 = document.getElementById("n2"), b2 = document.getElementById("b2");
-  if (EARLY2) {
-    p2.innerHTML = '<small>早鳥價</small><span class="big">' + EARLY2_PRICE + '</span><s>原價 ' + LIST2 + '</s>';
-    n2.textContent = "早鳥優惠中，倒數以 PressPlay 課程頁為準";
-    b2.textContent = "早鳥價購買 →";
-  } else {
-    document.getElementById("s2").textContent = "新課上線";
-    p2.innerHTML = '<small>原價</small><span class="big">' + LIST2 + '</span>';
-    n2.textContent = "實際價格與方案以 PressPlay 課程頁為準";
-    b2.textContent = "購買課程 →";
-  }
+  var b2 = document.getElementById("b2");
+  b2.textContent = "到 PressPlay 看課程頁 →";
   b2.href = link(C2_URL, "online-courses-card");
   document.getElementById("b2b").href = link(C2_URL, "online-courses-hero");   // 沿用原本卡片連結（PressPlay 課程頁可免費看 EP00、EP01）
 
